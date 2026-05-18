@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="MainApp y moduleinfo actualizados para el funcionamieno de la App">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/fxml/register_view.fxml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Register view realizado con Scene Builder">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +54,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.MainApp.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
@@ -82,7 +83,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779091429915</updated>
-      <workItem from="1779091430778" duration="5109000" />
+      <workItem from="1779091430778" duration="6226000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -132,7 +133,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779096336842</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Register view realizado con Scene Builder">
+      <option name="closed" value="true" />
+      <created>1779098668211</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1779098668211</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -144,6 +153,7 @@
     <MESSAGE value="Creamos el LoginView desde Scene Builder, seguimos con el LoginController" />
     <MESSAGE value="LoginController acabado" />
     <MESSAGE value="MainApp y moduleinfo actualizados para el funcionamieno de la App" />
-    <option name="LAST_COMMIT_MESSAGE" value="MainApp y moduleinfo actualizados para el funcionamieno de la App" />
+    <MESSAGE value="Register view realizado con Scene Builder" />
+    <option name="LAST_COMMIT_MESSAGE" value="Register view realizado con Scene Builder" />
   </component>
 </project>

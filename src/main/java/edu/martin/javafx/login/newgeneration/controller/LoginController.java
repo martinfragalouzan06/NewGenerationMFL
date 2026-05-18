@@ -1,10 +1,15 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
+import edu.martin.javafx.login.newgeneration.MainApp;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class LoginController {
 
@@ -36,11 +41,15 @@ public class LoginController {
     }
 
     @FXML
-    private void handleRegister() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Registro");
-        alert.setHeaderText("Registro de usuario");
-        alert.setContentText("Más adelante abriremos aquí la pantalla de registro.");
-        alert.showAndWait();
+    private void handleRegister() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                MainApp.class.getResource("/fxml/register_view.fxml")
+        );
+
+        Stage stage = (Stage) usernameField.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load(), 420, 420);
+
+        stage.setTitle("Registro - New Generation MFL");
+        stage.setScene(scene);
     }
 }
