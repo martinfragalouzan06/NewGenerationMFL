@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="DatabaseConnection creada y module info actualizado" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="SQL introducido al proyecto">
+      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/model/Usuario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -79,7 +82,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779091429915</updated>
-      <workItem from="1779091430778" duration="7383000" />
+      <workItem from="1779091430778" duration="8422000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -153,7 +156,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779102290350</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="SQL introducido al proyecto">
+      <option name="closed" value="true" />
+      <created>1779102384065</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1779102384065</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -168,6 +179,7 @@
     <MESSAGE value="Register view realizado con Scene Builder" />
     <MESSAGE value="Conexión entre el Login y el Register" />
     <MESSAGE value="DatabaseConnection creada y module info actualizado" />
-    <option name="LAST_COMMIT_MESSAGE" value="DatabaseConnection creada y module info actualizado" />
+    <MESSAGE value="SQL introducido al proyecto" />
+    <option name="LAST_COMMIT_MESSAGE" value="SQL introducido al proyecto" />
   </component>
 </project>
