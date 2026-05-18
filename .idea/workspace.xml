@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Actualización de la paquetería, pom con MySQL">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/fxml/login_view.fxml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Creamos el LoginView desde Scene Builder, seguimos con el LoginController">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +81,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779091429915</updated>
-      <workItem from="1779091430778" duration="2371000" />
+      <workItem from="1779091430778" duration="2914000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -100,7 +99,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779092618316</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Creamos el LoginView desde Scene Builder, seguimos con el LoginController">
+      <option name="closed" value="true" />
+      <created>1779093920864</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1779093920864</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -109,6 +116,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Continuación Estructura del Proyecto" />
     <MESSAGE value="Actualización de la paquetería, pom con MySQL" />
-    <option name="LAST_COMMIT_MESSAGE" value="Actualización de la paquetería, pom con MySQL" />
+    <MESSAGE value="Creamos el LoginView desde Scene Builder, seguimos con el LoginController" />
+    <option name="LAST_COMMIT_MESSAGE" value="Creamos el LoginView desde Scene Builder, seguimos con el LoginController" />
   </component>
 </project>
