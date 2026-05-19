@@ -1,6 +1,8 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
 import edu.martin.javafx.login.newgeneration.MainApp;
+import edu.martin.javafx.login.newgeneration.model.Usuario;
+import edu.martin.javafx.login.newgeneration.service.UsuarioService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,6 +12,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class LoginController {
 
@@ -22,6 +25,8 @@ public class LoginController {
     @FXML
     private Label messageLabel;
 
+    private final UsuarioService usuarioService = new UsuarioService();
+
     @FXML
     private void handleLogin() throws IOException {
         String username = usernameField.getText();
@@ -32,8 +37,9 @@ public class LoginController {
             return;
         }
 
-        // Temporal hasta conectar con MySQL y UsuarioService.
-        if (username.equals("admin") && password.equals("admin")) {
+        Optional<Usuario> usuario = usuarioService.login(username, password);
+
+        if (usuario.isPresent()) {
             openMainView();
         } else {
             messageLabel.setText("Usuario o contraseña incorrectos");
