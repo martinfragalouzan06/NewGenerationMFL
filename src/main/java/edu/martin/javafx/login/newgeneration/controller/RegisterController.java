@@ -31,7 +31,7 @@ public class RegisterController {
     private Label messageLabel;
 
     @FXML
-    private void handleRegister() {
+    private void handleRegister() throws IOException {
         String username = usernameField.getText();
         String password = passwordField.getText();
         String email = emailField.getText();
@@ -53,7 +53,7 @@ public class RegisterController {
         }
 
         // Temporal hasta conectar con MySQL y UsuarioService.
-        messageLabel.setText("Usuario registrado correctamente");
+        openMainView();
     }
 
     @FXML
@@ -64,6 +64,18 @@ public class RegisterController {
 
         Stage stage = (Stage) usernameField.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load(), 420, 320);
+
+        stage.setTitle("New Generation MFL");
+        stage.setScene(scene);
+    }
+
+    private void openMainView() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                MainApp.class.getResource("/fxml/main_view.fxml")
+        );
+
+        Stage stage = (Stage) usernameField.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load(), 520, 380);
 
         stage.setTitle("New Generation MFL");
         stage.setScene(scene);
