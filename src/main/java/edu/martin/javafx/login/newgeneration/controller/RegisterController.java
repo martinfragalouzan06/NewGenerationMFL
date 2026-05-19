@@ -1,6 +1,7 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
 import edu.martin.javafx.login.newgeneration.MainApp;
+import edu.martin.javafx.login.newgeneration.service.UsuarioService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,6 +12,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class RegisterController {
@@ -29,6 +31,8 @@ public class RegisterController {
 
     @FXML
     private Label messageLabel;
+
+    private final UsuarioService usuarioService = new UsuarioService();
 
     @FXML
     private void handleRegister() throws IOException {
@@ -52,8 +56,12 @@ public class RegisterController {
             return;
         }
 
-        // Temporal hasta conectar con MySQL y UsuarioService.
-        openMainView();
+        try {
+            usuarioService.registrarUsuario(username, password, email, birthDate);
+            openMainView();
+        } catch (SQLException e) {
+            messageLabel.setText(e.getMessage());
+        }
     }
 
     @FXML
