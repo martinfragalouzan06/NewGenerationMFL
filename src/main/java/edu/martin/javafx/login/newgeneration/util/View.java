@@ -1,0 +1,24 @@
+package edu.martin.javafx.login.newgeneration.util;
+
+public enum View {
+
+    LOGIN("/fxml/login_view.fxml", "New Generation MFL"),
+    REGISTER("/fxml/register_view.fxml", "Registro - New Generation MFL"),
+    MAIN("/fxml/main_view.fxml", "New Generation MFL");
+
+    private final String fxmlPath;
+    private final String title;
+
+    View(String fxmlPath, String title) {
+        this.fxmlPath = fxmlPath;
+        this.title = title;
+    }
+
+    public String getFxmlPath() {
+        return fxmlPath;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+}
