@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Corregido el MainApp" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Corregido el LoginController">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -90,7 +93,7 @@
       <option name="presentableId" value="Default" />
       <updated>1779091429915</updated>
       <workItem from="1779091430778" duration="10152000" />
-      <workItem from="1779178304268" duration="9198000" />
+      <workItem from="1779178304268" duration="10136000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -276,7 +279,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779196182988</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Corregido el LoginController">
+      <option name="closed" value="true" />
+      <created>1779196848821</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1779196848821</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -305,6 +316,7 @@
     <MESSAGE value="Enum con las views para realizar más tarde el AppShell" />
     <MESSAGE value="AppShell estructura realizada" />
     <MESSAGE value="Corregido el MainApp" />
-    <option name="LAST_COMMIT_MESSAGE" value="Corregido el MainApp" />
+    <MESSAGE value="Corregido el LoginController" />
+    <option name="LAST_COMMIT_MESSAGE" value="Corregido el LoginController" />
   </component>
 </project>

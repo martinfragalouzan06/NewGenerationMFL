@@ -1,21 +1,19 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
-import edu.martin.javafx.login.newgeneration.MainApp;
+import edu.martin.javafx.login.newgeneration.model.Usuario;
 import edu.martin.javafx.login.newgeneration.service.UsuarioService;
+import edu.martin.javafx.login.newgeneration.util.AppShell;
+import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.net.URL;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Optional;
 
 public class RegisterController {
 
@@ -72,12 +70,14 @@ public class RegisterController {
 
         try {
             usuarioService.registrarUsuario(username, password, email, birthDate);
-            openMainView();
+
+            Optional<Usuario> usuario = usuarioService.login(username, password);
+            usuario.ifPresent(value -> AppShell.getInstance().setCurrentUser(value));
+
+            AppShell.getInstance().loadView(View.MAIN);
+
         } catch (SQLException e) {
             messageLabel.setText(e.getMessage());
-            e.printStackTrace();
-        } catch (IOException e) {
-            messageLabel.setText("No se pudo abrir la pantalla principal");
             e.printStackTrace();
         } catch (Exception e) {
             messageLabel.setText("Error inesperado al registrar");
@@ -86,31 +86,7 @@ public class RegisterController {
     }
 
     @FXML
-    private void handleBackToLogin() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                MainApp.class.getResource("/fxml/login_view.fxml")
-        );
-
-        Stage stage = (Stage) usernameField.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load(), 420, 320);
-
-        stage.setTitle("New Generation MFL");
-        stage.setScene(scene);
-    }
-
-    private void openMainView() throws IOException {
-        URL mainViewUrl = MainApp.class.getResource("/fxml/main_view.fxml");
-
-        if (mainViewUrl == null) {
-            throw new IOException("No se encontró /fxml/main_view.fxml");
-        }
-
-        FXMLLoader fxmlLoader = new FXMLLoader(mainViewUrl);
-
-        Stage stage = (Stage) usernameField.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load(), 520, 380);
-
-        stage.setTitle("New Generation MFL");
-        stage.setScene(scene);
+    private void handleBackToLogin() {
+        AppShell.getInstance().loadView(View.LOGIN);
     }
 }
