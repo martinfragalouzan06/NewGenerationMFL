@@ -1,26 +1,16 @@
 package edu.martin.javafx.login.newgeneration;
 
+import edu.martin.javafx.login.newgeneration.util.AppShell;
+import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class MainApp extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                MainApp.class.getResource("/fxml/login_view.fxml")
-        );
-
-        Scene scene = new Scene(fxmlLoader.load(), 420, 320);
-
-        stage.setTitle("New Generation MFL");
-        stage.setScene(scene);
-        stage.setResizable(false);
-        stage.show();
+    public void start(Stage stage) {
+        AppShell.getInstance().init(stage);
+        AppShell.getInstance().loadView(View.LOGIN);
     }
 
     public static void main(String[] args) {
