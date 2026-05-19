@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Vista para elegir las opciones de Juego tras el Login">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="MainController resuelto">
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +83,7 @@
       <option name="presentableId" value="Default" />
       <updated>1779091429915</updated>
       <workItem from="1779091430778" duration="10152000" />
-      <workItem from="1779178304268" duration="371000" />
+      <workItem from="1779178304268" duration="921000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -183,7 +181,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779109968176</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="MainController resuelto">
+      <option name="closed" value="true" />
+      <created>1779178989989</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1779178989989</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -201,6 +207,7 @@
     <MESSAGE value="SQL introducido al proyecto" />
     <MESSAGE value="Clase Usuario creada" />
     <MESSAGE value="Vista para elegir las opciones de Juego tras el Login" />
-    <option name="LAST_COMMIT_MESSAGE" value="Vista para elegir las opciones de Juego tras el Login" />
+    <MESSAGE value="MainController resuelto" />
+    <option name="LAST_COMMIT_MESSAGE" value="MainController resuelto" />
   </component>
 </project>

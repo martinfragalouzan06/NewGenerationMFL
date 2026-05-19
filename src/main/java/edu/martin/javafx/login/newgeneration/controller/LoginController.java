@@ -23,7 +23,7 @@ public class LoginController {
     private Label messageLabel;
 
     @FXML
-    private void handleLogin() {
+    private void handleLogin() throws IOException {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
@@ -34,7 +34,7 @@ public class LoginController {
 
         // Temporal hasta conectar con MySQL y UsuarioService.
         if (username.equals("admin") && password.equals("admin")) {
-            messageLabel.setText("Login correcto");
+            openMainView();
         } else {
             messageLabel.setText("Usuario o contraseña incorrectos");
         }
@@ -50,6 +50,18 @@ public class LoginController {
         Scene scene = new Scene(fxmlLoader.load(), 420, 420);
 
         stage.setTitle("Registro - New Generation MFL");
+        stage.setScene(scene);
+    }
+
+    private void openMainView() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                MainApp.class.getResource("/fxml/main_view.fxml")
+        );
+
+        Stage stage = (Stage) usernameField.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load(), 520, 380);
+
+        stage.setTitle("New Generation MFL");
         stage.setScene(scene);
     }
 }
