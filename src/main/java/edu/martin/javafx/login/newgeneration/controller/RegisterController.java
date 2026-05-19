@@ -12,8 +12,10 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.Period;
 
 public class RegisterController {
 
@@ -35,7 +37,7 @@ public class RegisterController {
     private final UsuarioService usuarioService = new UsuarioService();
 
     @FXML
-    private void handleRegister() throws IOException {
+    private void handleRegister() {
         String username = usernameField.getText();
         String password = passwordField.getText();
         String email = emailField.getText();
@@ -43,6 +45,18 @@ public class RegisterController {
 
         if (username.isBlank() || password.isBlank() || email.isBlank() || birthDate == null) {
             messageLabel.setText("Cubre todos los campos");
+            return;
+        }
+
+        if (birthDate.isAfter(LocalDate.now()) || birthDate.isEqual(LocalDate.now())) {
+            messageLabel.setText("La fecha de nacimiento no puede ser hoy ni una fecha futura");
+            return;
+        }
+
+        int edad = Period.between(birthDate, LocalDate.now()).getYears();
+
+        if (edad <= 18 || edad > 90) {
+            messageLabel.setText("La edad debe ser mayor de 18 y menor o igual a 90 años");
             return;
         }
 
@@ -61,6 +75,13 @@ public class RegisterController {
             openMainView();
         } catch (SQLException e) {
             messageLabel.setText(e.getMessage());
+            e.printStackTrace();
+        } catch (IOException e) {
+            messageLabel.setText("No se pudo abrir la pantalla principal");
+            e.printStackTrace();
+        } catch (Exception e) {
+            messageLabel.setText("Error inesperado al registrar");
+            e.printStackTrace();
         }
     }
 
@@ -78,9 +99,13 @@ public class RegisterController {
     }
 
     private void openMainView() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(
-                MainApp.class.getResource("/fxml/main_view.fxml")
-        );
+        URL mainViewUrl = MainApp.class.getResource("/fxml/main_view.fxml");
+
+        if (mainViewUrl == null) {
+            throw new IOException("No se encontró /fxml/main_view.fxml");
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(mainViewUrl);
 
         Stage stage = (Stage) usernameField.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load(), 520, 380);
