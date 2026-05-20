@@ -4,7 +4,8 @@ public enum View {
 
     LOGIN("/fxml/login_view.fxml", "New Generation MFL"),
     REGISTER("/fxml/register_view.fxml", "Registro - New Generation MFL"),
-    MAIN("/fxml/main_view.fxml", "New Generation MFL");
+    MAIN("/fxml/main_view.fxml", "New Generation MFL"),
+    LOCAL_GAME("/fxml/local_game_view.fxml", "1 vs 1 - New Generation MFL");
 
     private final String fxmlPath;
     private final String title;
