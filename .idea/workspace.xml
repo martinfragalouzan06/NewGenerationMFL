@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Inicio del juego 1vs1">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="primera vista del juego 1vs1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/local_game_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fxml/local_game_view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LocalGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LocalGameController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,7 +95,7 @@
       <workItem from="1779091430778" duration="10152000" />
       <workItem from="1779178304268" duration="10669000" />
       <workItem from="1779199691639" duration="242000" />
-      <workItem from="1779260422171" duration="2131000" />
+      <workItem from="1779260422171" duration="4796000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -305,7 +305,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779266439977</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="primera vista del juego 1vs1">
+      <option name="closed" value="true" />
+      <created>1779267522000</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1779267522000</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -336,6 +344,7 @@
     <MESSAGE value="Corregido el MainApp" />
     <MESSAGE value="Corregido el LoginController" />
     <MESSAGE value="Inicio del juego 1vs1" />
-    <option name="LAST_COMMIT_MESSAGE" value="Inicio del juego 1vs1" />
+    <MESSAGE value="primera vista del juego 1vs1" />
+    <option name="LAST_COMMIT_MESSAGE" value="primera vista del juego 1vs1" />
   </component>
 </project>
