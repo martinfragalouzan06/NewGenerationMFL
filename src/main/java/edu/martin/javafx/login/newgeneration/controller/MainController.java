@@ -1,5 +1,7 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
+import edu.martin.javafx.login.newgeneration.util.AppShell;
+import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -17,7 +19,7 @@ public class MainController {
 
     @FXML
     private void handleLocalGame() {
-        messageLabel.setText("Próximamente: 1 vs 1 en este ordenador");
+        AppShell.getInstance().loadView(View.LOCAL_GAME);
     }
 
     @FXML

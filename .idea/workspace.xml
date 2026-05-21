@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="LocalGameController listo para el juego local">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="View actualizado con la nueva view del juego 1vs1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,7 +94,7 @@
       <workItem from="1779091430778" duration="10152000" />
       <workItem from="1779178304268" duration="10669000" />
       <workItem from="1779199691639" duration="242000" />
-      <workItem from="1779260422171" duration="5695000" />
+      <workItem from="1779260422171" duration="6353000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -321,14 +320,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779275851612</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="View actualizado con la nueva view del juego 1vs1">
+      <option name="closed" value="true" />
+      <created>1779278088945</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1779278088945</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Actualización de la paquetería, pom con MySQL" />
     <MESSAGE value="Creamos el LoginView desde Scene Builder, seguimos con el LoginController" />
     <MESSAGE value="LoginController acabado" />
     <MESSAGE value="MainApp y moduleinfo actualizados para el funcionamieno de la App" />
@@ -353,6 +359,7 @@
     <MESSAGE value="Inicio del juego 1vs1" />
     <MESSAGE value="primera vista del juego 1vs1" />
     <MESSAGE value="LocalGameController listo para el juego local" />
-    <option name="LAST_COMMIT_MESSAGE" value="LocalGameController listo para el juego local" />
+    <MESSAGE value="View actualizado con la nueva view del juego 1vs1" />
+    <option name="LAST_COMMIT_MESSAGE" value="View actualizado con la nueva view del juego 1vs1" />
   </component>
 </project>
