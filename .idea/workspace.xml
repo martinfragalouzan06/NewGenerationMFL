@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="MainController actualizado">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/GameServer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Creamos el package y la clase para el juego Online 1vs1">
+      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/OnlinePlayerThread.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +96,7 @@
       <workItem from="1779199691639" duration="242000" />
       <workItem from="1779260422171" duration="6353000" />
       <workItem from="1779345905168" duration="3586000" />
-      <workItem from="1779432975159" duration="3613000" />
+      <workItem from="1779432975159" duration="4458000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -379,14 +378,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779438281909</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="Creamos el package y la clase para el juego Online 1vs1">
+      <option name="closed" value="true" />
+      <created>1779443383845</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1779443383845</updated>
+    </task>
+    <task id="LOCAL-00037" summary="Creamos el package y la clase para el juego Online 1vs1">
+      <option name="closed" value="true" />
+      <created>1779444841832</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1779444841832</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="SQL introducido al proyecto" />
     <MESSAGE value="Clase Usuario creada" />
     <MESSAGE value="Vista para elegir las opciones de Juego tras el Login" />
     <MESSAGE value="MainController resuelto" />
@@ -411,6 +425,7 @@
     <MESSAGE value="Online Lobby Controller listo" />
     <MESSAGE value="View actualizada" />
     <MESSAGE value="MainController actualizado" />
-    <option name="LAST_COMMIT_MESSAGE" value="MainController actualizado" />
+    <MESSAGE value="Creamos el package y la clase para el juego Online 1vs1" />
+    <option name="LAST_COMMIT_MESSAGE" value="Creamos el package y la clase para el juego Online 1vs1" />
   </component>
 </project>
