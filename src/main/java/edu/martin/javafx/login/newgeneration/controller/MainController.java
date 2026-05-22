@@ -14,7 +14,7 @@ public class MainController {
 
     @FXML
     private void handlePlayOnline() {
-        messageLabel.setText("Próximamente: jugar online");
+        AppShell.getInstance().loadView(View.ONLINE_LOBBY);
     }
 
     @FXML
