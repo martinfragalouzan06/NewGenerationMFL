@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Controller para el juego Online">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/online_lobby_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fxml/online_lobby_view.fxml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Online Lobby Controller listo">
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,7 +96,7 @@
       <workItem from="1779199691639" duration="242000" />
       <workItem from="1779260422171" duration="6353000" />
       <workItem from="1779345905168" duration="3586000" />
-      <workItem from="1779432975159" duration="417000" />
+      <workItem from="1779432975159" duration="692000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -356,14 +354,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779353023478</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="Online Lobby Controller listo">
+      <option name="closed" value="true" />
+      <created>1779433971862</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1779433971862</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Register view realizado con Scene Builder" />
     <MESSAGE value="Conexión entre el Login y el Register" />
     <MESSAGE value="DatabaseConnection creada y module info actualizado" />
     <MESSAGE value="SQL introducido al proyecto" />
@@ -388,6 +393,7 @@
     <MESSAGE value="MainController del juego 1vs1 realizado" />
     <MESSAGE value="Online view para el 3 en raya" />
     <MESSAGE value="Controller para el juego Online" />
-    <option name="LAST_COMMIT_MESSAGE" value="Controller para el juego Online" />
+    <MESSAGE value="Online Lobby Controller listo" />
+    <option name="LAST_COMMIT_MESSAGE" value="Online Lobby Controller listo" />
   </component>
 </project>
