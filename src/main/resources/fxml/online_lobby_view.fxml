@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="edu.martin.javafx.login.newgeneration.controller.OnlineLobbyController"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox alignment="CENTER" spacing="16.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.martin.javafx.login.newgeneration.controller.OnlineLobbyController">
 
-</AnchorPane>
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0"/>
+    </padding>
+
+    <Label text="Jugar online"
+           style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="statusLabel"
+           text="Pulsa buscar partida para conectarte"
+           style="-fx-font-size: 15px;"/>
+
+    <Button text="Buscar partida"
+            maxWidth="260.0"
+            onAction="#handleSearchGame"/>
+
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button text="Volver"
+                onAction="#handleBackToMain"/>
+    </HBox>
+</VBox>
