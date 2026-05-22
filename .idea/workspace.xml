@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Listo para el juego online">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/OnlineClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Cliente online listo">
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +141,7 @@
       <workItem from="1779199691639" duration="242000" />
       <workItem from="1779260422171" duration="6353000" />
       <workItem from="1779345905168" duration="3586000" />
-      <workItem from="1779432975159" duration="6392000" />
+      <workItem from="1779432975159" duration="7433000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -456,15 +455,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779447808647</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="Cliente online creado">
+      <option name="closed" value="true" />
+      <created>1779448473994</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1779448473994</updated>
+    </task>
+    <task id="LOCAL-00041" summary="Cliente online listo">
+      <option name="closed" value="true" />
+      <created>1779449444684</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1779449444684</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="MainController resuelto" />
-    <MESSAGE value="LoginController actualizado para que funcione el MainController" />
     <MESSAGE value="RegisterController actualizado con el MainController" />
     <MESSAGE value="Prueba del inicio de sesión MySQL y Register funciona correctamente" />
     <MESSAGE value="UsuarioService implementado" />
@@ -488,6 +501,8 @@
     <MESSAGE value="Creamos el package y la clase para el juego Online 1vs1" />
     <MESSAGE value="Hilo para el Jugador online" />
     <MESSAGE value="Listo para el juego online" />
-    <option name="LAST_COMMIT_MESSAGE" value="Listo para el juego online" />
+    <MESSAGE value="Cliente online creado" />
+    <MESSAGE value="Cliente online listo" />
+    <option name="LAST_COMMIT_MESSAGE" value="Cliente online listo" />
   </component>
 </project>
