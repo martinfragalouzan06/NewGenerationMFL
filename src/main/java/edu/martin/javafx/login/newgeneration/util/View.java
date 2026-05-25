@@ -7,7 +7,7 @@ public enum View {
     MAIN("/fxml/main_view.fxml", "New Generation MFL"),
     LOCAL_GAME("/fxml/local_game_view.fxml", "1 vs 1 - New Generation MFL"),
     ONLINE_LOBBY("/fxml/online_lobby_view.fxml", "Jugar online - New Generation MFL"),
-    ONLINE_GAME("/fxml/online_game_view.fxml", "3 en Raya Online - New Generation MFL");
+    ONLINE_GAME("/fxml/online_game_view.fxml", "Partida online - New Generation MFL");
 
     private final String fxmlPath;
     private final String title;
