@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="16.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.martin.javafx.login.newgeneration.controller.OnlineGameController">
+
+    <padding>
+        <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
+    </padding>
+
+    <Label text="3 en Raya Online"
+           style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="playerLabel"
+           text="Conectando..."
+           style="-fx-font-size: 15px;"/>
+
+    <Label fx:id="statusLabel"
+           text="Esperando partida"
+           style="-fx-font-size: 16px;"/>
+
+    <GridPane alignment="CENTER" hgap="8.0" vgap="8.0">
+        <Button fx:id="cell00"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell01"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.columnIndex="1"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell02"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.columnIndex="2"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell10"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="1"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell11"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="1"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell12"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="1"
+                GridPane.columnIndex="2"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell20"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="2"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell21"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="1"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <Button fx:id="cell22"
+                prefWidth="90.0"
+                prefHeight="90.0"
+                GridPane.rowIndex="2"
+                GridPane.columnIndex="2"
+                onAction="#handleCellClick"
+                style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button text="Nueva partida"
+                onAction="#handleResetGame"/>
+
+        <Button text="Volver"
+                onAction="#handleBackToMain"/>
+    </HBox>
+</VBox>
