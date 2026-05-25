@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="OnlineGame y view en uso para el juego online">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineGameContext.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/online_lobby_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fxml/online_lobby_view.fxml" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Contexto del juego Online creado y actualizado para su funcionamiento">
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/GameServer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -145,7 +143,7 @@
       <workItem from="1779345905168" duration="3586000" />
       <workItem from="1779432975159" duration="8840000" />
       <workItem from="1779692489180" duration="729000" />
-      <workItem from="1779696136123" duration="1560000" />
+      <workItem from="1779696136123" duration="2254000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -515,15 +513,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779695127810</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="Nueva Clase para formar el juego Online">
+      <option name="closed" value="true" />
+      <created>1779699054557</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1779699054557</updated>
+    </task>
+    <task id="LOCAL-00048" summary="Contexto del juego Online creado y actualizado para su funcionamiento">
+      <option name="closed" value="true" />
+      <created>1779699685669</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1779699685669</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="RegisterController actualizado" />
-    <MESSAGE value="RegisterController y config properties corregido para su funcionamiento" />
     <MESSAGE value="Enum con las views para realizar más tarde el AppShell" />
     <MESSAGE value="AppShell estructura realizada" />
     <MESSAGE value="Corregido el MainApp" />
@@ -547,6 +559,8 @@
     <MESSAGE value="actualizado la view del juego online" />
     <MESSAGE value="Vista del juego online actualizada" />
     <MESSAGE value="OnlineGame y view en uso para el juego online" />
-    <option name="LAST_COMMIT_MESSAGE" value="OnlineGame y view en uso para el juego online" />
+    <MESSAGE value="Nueva Clase para formar el juego Online" />
+    <MESSAGE value="Contexto del juego Online creado y actualizado para su funcionamiento" />
+    <option name="LAST_COMMIT_MESSAGE" value="Contexto del juego Online creado y actualizado para su funcionamiento" />
   </component>
 </project>
