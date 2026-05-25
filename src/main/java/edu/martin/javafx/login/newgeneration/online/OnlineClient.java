@@ -1,10 +1,8 @@
 package edu.martin.javafx.login.newgeneration.online;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
+import java.io.*;
 import java.net.Socket;
+import java.util.function.Consumer;
 
 public class OnlineClient {
 
@@ -18,8 +16,20 @@ public class OnlineClient {
         output = new PrintWriter(socket.getOutputStream(), true);
     }
 
-    public String readMessage() throws IOException {
-        return input.readLine();
+    public void startListening(Consumer<String> onMessage) {
+        Thread thread = new Thread(() -> {
+            try {
+                String message;
+                while ((message = input.readLine()) != null) {
+                    onMessage.accept(message);
+                }
+            } catch (IOException e) {
+                onMessage.accept("DISCONNECTED");
+            }
+        });
+
+        thread.setDaemon(true);
+        thread.start();
     }
 
     public void sendMessage(String message) {
@@ -30,18 +40,9 @@ public class OnlineClient {
 
     public void disconnect() {
         try {
-            if (input != null) {
-                input.close();
-            }
-
-            if (output != null) {
-                output.close();
-            }
-
-            if (socket != null && !socket.isClosed()) {
+            if (socket != null) {
                 socket.close();
             }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
