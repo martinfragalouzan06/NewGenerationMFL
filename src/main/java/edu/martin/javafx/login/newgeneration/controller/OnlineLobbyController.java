@@ -10,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class OnlineLobbyController {
-
     @FXML private Label statusLabel;
     @FXML private Button searchButton;
 
@@ -25,9 +24,8 @@ public class OnlineLobbyController {
             try {
                 onlineClient = new OnlineClient();
                 onlineClient.connect();
-
-                onlineClient.startListening(message -> Platform.runLater(() -> handleServerMessage(message)));
-
+                onlineClient.setOnMessage(msg -> Platform.runLater(() -> handleMessage(msg)));
+                onlineClient.startListening();
             } catch (Exception e) {
                 Platform.runLater(() -> {
                     statusLabel.setText("No se pudo conectar con el servidor");
@@ -35,33 +33,23 @@ public class OnlineLobbyController {
                 });
             }
         });
-
         thread.setDaemon(true);
         thread.start();
     }
 
-    private void handleServerMessage(String message) {
+    private void handleMessage(String message) {
         if ("WAITING".equals(message)) {
             statusLabel.setText("Conectado. Esperando otro jugador...");
-            return;
-        }
-
-        if (message.startsWith("START")) {
-            String[] parts = message.split("\\|");
-            String symbol = parts[1];
-            boolean starts = Boolean.parseBoolean(parts[2]);
-
-            OnlineGameContext.setGame(onlineClient, symbol, starts);
+        } else if (message.startsWith("START")) {
+            String[] p = message.split("\\|");
+            OnlineGameContext.setGame(onlineClient, p[1], Boolean.parseBoolean(p[2]));
             AppShell.getInstance().loadView(View.ONLINE_GAME);
         }
     }
 
     @FXML
     private void handleBackToMain() {
-        if (onlineClient != null) {
-            onlineClient.disconnect();
-        }
-
+        if (onlineClient != null) onlineClient.disconnect();
         AppShell.getInstance().loadView(View.MAIN);
     }
 }

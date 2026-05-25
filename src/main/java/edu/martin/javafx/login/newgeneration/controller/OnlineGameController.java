@@ -11,26 +11,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class OnlineGameController {
-
     @FXML private Label playerLabel;
     @FXML private Label statusLabel;
-
-    @FXML private Button cell00;
-    @FXML private Button cell01;
-    @FXML private Button cell02;
-    @FXML private Button cell10;
-    @FXML private Button cell11;
-    @FXML private Button cell12;
-    @FXML private Button cell20;
-    @FXML private Button cell21;
-    @FXML private Button cell22;
+    @FXML private Button cell00, cell01, cell02, cell10, cell11, cell12, cell20, cell21, cell22;
 
     private Button[][] tablero;
-
     private OnlineClient cliente;
     private String miSimbolo;
     private String simboloRival;
-
     private boolean miTurno;
     private boolean partidaTerminada;
     private int movimientos;
@@ -46,13 +34,7 @@ public class OnlineGameController {
         cliente = OnlineGameContext.getClient();
         miSimbolo = OnlineGameContext.getSymbol();
         miTurno = OnlineGameContext.starts();
-
-        if ("X".equals(miSimbolo)) {
-            simboloRival = "O";
-        } else {
-            simboloRival = "X";
-        }
-
+        simboloRival = "X".equals(miSimbolo) ? "O" : "X";
         partidaTerminada = false;
         movimientos = 0;
 
@@ -60,48 +42,27 @@ public class OnlineGameController {
         actualizarTextoTurno();
         actualizarTablero();
 
-        escucharServidor();
-    }
-
-    private void escucharServidor() {
-        if (cliente == null) {
-            statusLabel.setText("Error de conexión");
-            return;
-        }
-
-        cliente.startListening(mensaje ->
-                Platform.runLater(() -> recibirMensajeServidor(mensaje))
-        );
+        cliente.setOnMessage(msg -> Platform.runLater(() -> recibirMensaje(msg)));
     }
 
     @FXML
     private void handleCellClick(ActionEvent event) {
-        if (partidaTerminada || !miTurno) {
-            return;
-        }
+        if (partidaTerminada || !miTurno) return;
 
-        Button botonPulsado = (Button) event.getSource();
+        Button boton = (Button) event.getSource();
+        if (!boton.getText().isEmpty()) return;
 
-        if (!botonPulsado.getText().isEmpty()) {
-            return;
-        }
+        int[] pos = buscarPosicion(boton);
+        int fila = pos[0];
+        int col = pos[1];
 
-        int[] posicion = buscarPosicion(botonPulsado);
-
-        if (posicion == null) {
-            return;
-        }
-
-        int fila = posicion[0];
-        int columna = posicion[1];
-
-        marcarCasilla(fila, columna, miSimbolo);
+        marcarCasilla(fila, col, miSimbolo);
         movimientos++;
 
         if (hayGanador(miSimbolo)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria");
-            cliente.sendMessage("WIN|" + fila + "|" + columna);
+            cliente.sendMessage("WIN|" + fila + "|" + col);
             bloquearTablero();
             return;
         }
@@ -109,56 +70,38 @@ public class OnlineGameController {
         if (movimientos == 9) {
             partidaTerminada = true;
             statusLabel.setText("Empate");
-            cliente.sendMessage("DRAW|" + fila + "|" + columna);
+            cliente.sendMessage("DRAW|" + fila + "|" + col);
             bloquearTablero();
             return;
         }
 
         miTurno = false;
-        cliente.sendMessage("MOVE|" + fila + "|" + columna);
-
+        cliente.sendMessage("MOVE|" + fila + "|" + col);
         actualizarTextoTurno();
         actualizarTablero();
     }
 
-    private void recibirMensajeServidor(String mensaje) {
-        String[] partes = mensaje.split("\\|");
-
+    private void recibirMensaje(String mensaje) {
         if (mensaje.startsWith("MOVE")) {
-            int fila = Integer.parseInt(partes[1]);
-            int columna = Integer.parseInt(partes[2]);
-
-            marcarCasilla(fila, columna, simboloRival);
+            String[] p = mensaje.split("\\|");
+            marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             movimientos++;
-
             miTurno = true;
             actualizarTextoTurno();
             actualizarTablero();
-        }
-
-        if (mensaje.startsWith("WIN")) {
-            int fila = Integer.parseInt(partes[1]);
-            int columna = Integer.parseInt(partes[2]);
-
-            marcarCasilla(fila, columna, simboloRival);
-
+        } else if (mensaje.startsWith("WIN")) {
+            String[] p = mensaje.split("\\|");
+            marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Derrota");
             bloquearTablero();
-        }
-
-        if (mensaje.startsWith("DRAW")) {
-            int fila = Integer.parseInt(partes[1]);
-            int columna = Integer.parseInt(partes[2]);
-
-            marcarCasilla(fila, columna, simboloRival);
-
+        } else if (mensaje.startsWith("DRAW")) {
+            String[] p = mensaje.split("\\|");
+            marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Empate");
             bloquearTablero();
-        }
-
-        if ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje)) {
+        } else if ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria. El rival abandonó");
             bloquearTablero();
@@ -177,79 +120,54 @@ public class OnlineGameController {
 
     @FXML
     private void handleBackToMain() {
-        if (cliente != null) {
-            cliente.disconnect();
-        }
-
+        if (cliente != null) cliente.disconnect();
         OnlineGameContext.clear();
         AppShell.getInstance().loadView(View.MAIN);
     }
 
     private int[] buscarPosicion(Button boton) {
-        for (int fila = 0; fila < 3; fila++) {
-            for (int columna = 0; columna < 3; columna++) {
-                if (tablero[fila][columna] == boton) {
-                    return new int[]{fila, columna};
-                }
+        for (int f = 0; f < 3; f++) {
+            for (int c = 0; c < 3; c++) {
+                if (tablero[f][c] == boton) return new int[]{f, c};
             }
         }
-
-        return null;
+        return new int[]{0, 0};
     }
 
-    private void marcarCasilla(int fila, int columna, String simbolo) {
-        tablero[fila][columna].setText(simbolo);
-        tablero[fila][columna].setDisable(true);
+    private void marcarCasilla(int fila, int col, String simbolo) {
+        tablero[fila][col].setText(simbolo);
+        tablero[fila][col].setDisable(true);
     }
 
     private void actualizarTextoTurno() {
-        if (miTurno) {
-            statusLabel.setText("Tu turno");
-        } else {
-            statusLabel.setText("Turno del rival");
-        }
+        statusLabel.setText(miTurno ? "Tu turno" : "Turno del rival");
     }
 
     private void actualizarTablero() {
-        for (int fila = 0; fila < 3; fila++) {
-            for (int columna = 0; columna < 3; columna++) {
-                Button boton = tablero[fila][columna];
-
-                if (partidaTerminada || !miTurno || !boton.getText().isEmpty()) {
-                    boton.setDisable(true);
-                } else {
-                    boton.setDisable(false);
-                }
+        for (int f = 0; f < 3; f++) {
+            for (int c = 0; c < 3; c++) {
+                Button b = tablero[f][c];
+                b.setDisable(partidaTerminada || !miTurno || !b.getText().isEmpty());
             }
         }
     }
 
-    private boolean hayGanador(String simbolo) {
+    private boolean hayGanador(String s) {
         for (int i = 0; i < 3; i++) {
-            if (mismaLinea(simbolo, tablero[i][0], tablero[i][1], tablero[i][2])) {
-                return true;
-            }
-
-            if (mismaLinea(simbolo, tablero[0][i], tablero[1][i], tablero[2][i])) {
-                return true;
-            }
+            if (linea(s, tablero[i][0], tablero[i][1], tablero[i][2])) return true;
+            if (linea(s, tablero[0][i], tablero[1][i], tablero[2][i])) return true;
         }
-
-        return mismaLinea(simbolo, tablero[0][0], tablero[1][1], tablero[2][2])
-                || mismaLinea(simbolo, tablero[0][2], tablero[1][1], tablero[2][0]);
+        return linea(s, tablero[0][0], tablero[1][1], tablero[2][2])
+                || linea(s, tablero[0][2], tablero[1][1], tablero[2][0]);
     }
 
-    private boolean mismaLinea(String simbolo, Button b1, Button b2, Button b3) {
-        return simbolo.equals(b1.getText())
-                && simbolo.equals(b2.getText())
-                && simbolo.equals(b3.getText());
+    private boolean linea(String s, Button b1, Button b2, Button b3) {
+        return s.equals(b1.getText()) && s.equals(b2.getText()) && s.equals(b3.getText());
     }
 
     private void bloquearTablero() {
-        for (int fila = 0; fila < 3; fila++) {
-            for (int columna = 0; columna < 3; columna++) {
-                tablero[fila][columna].setDisable(true);
-            }
+        for (Button[] fila : tablero) {
+            for (Button b : fila) b.setDisable(true);
         }
     }
 }
