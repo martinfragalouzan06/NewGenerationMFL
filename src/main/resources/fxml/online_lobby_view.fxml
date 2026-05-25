@@ -21,7 +21,8 @@
            text="Pulsa buscar partida para conectarte"
            style="-fx-font-size: 15px;"/>
 
-    <Button text="Buscar partida"
+    <Button fx:id="searchButton"
+            text="Buscar partida"
             maxWidth="260.0"
             onAction="#handleSearchGame"/>
 
