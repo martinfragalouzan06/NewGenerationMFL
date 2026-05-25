@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Cliente online listo">
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineLobbyController.java" afterDir="false" />
-    </list>
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Controller del juego Online actualizado" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -141,7 +139,7 @@
       <workItem from="1779199691639" duration="242000" />
       <workItem from="1779260422171" duration="6353000" />
       <workItem from="1779345905168" duration="3586000" />
-      <workItem from="1779432975159" duration="7433000" />
+      <workItem from="1779432975159" duration="8840000" />
     </task>
     <task id="LOCAL-00001" summary="Continuación Estructura del Proyecto">
       <option name="closed" value="true" />
@@ -471,14 +469,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779449444684</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="Controller del juego Online actualizado">
+      <option name="closed" value="true" />
+      <created>1779450907785</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1779450907785</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="RegisterController actualizado con el MainController" />
     <MESSAGE value="Prueba del inicio de sesión MySQL y Register funciona correctamente" />
     <MESSAGE value="UsuarioService implementado" />
     <MESSAGE value="LoginController actualizado" />
@@ -503,6 +508,7 @@
     <MESSAGE value="Listo para el juego online" />
     <MESSAGE value="Cliente online creado" />
     <MESSAGE value="Cliente online listo" />
-    <option name="LAST_COMMIT_MESSAGE" value="Cliente online listo" />
+    <MESSAGE value="Controller del juego Online actualizado" />
+    <option name="LAST_COMMIT_MESSAGE" value="Controller del juego Online actualizado" />
   </component>
 </project>
