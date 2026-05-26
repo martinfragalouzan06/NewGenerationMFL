@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="View lista para su funcionamiento">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="UsuarioDao implemento el método para los puntos de los jugadores">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/service/UsuarioService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/service/UsuarioService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,15 +147,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="5206000" />
-    </task>
-    <task id="LOCAL-00013" summary="MainController resuelto">
-      <option name="closed" value="true" />
-      <created>1779178989989</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1779178989989</updated>
+      <workItem from="1779788257393" duration="5849000" />
     </task>
     <task id="LOCAL-00014" summary="LoginController actualizado para que funcione el MainController">
       <option name="closed" value="true" />
@@ -542,14 +533,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779801462775</updated>
     </task>
-    <option name="localTasksCounter" value="62" />
+    <task id="LOCAL-00062" summary="UsuarioDao implemento el método para los puntos de los jugadores">
+      <option name="closed" value="true" />
+      <created>1779802310234</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1779802310234</updated>
+    </task>
+    <option name="localTasksCounter" value="63" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Controller para el juego Online" />
     <MESSAGE value="Online Lobby Controller listo" />
     <MESSAGE value="MainController actualizado" />
     <MESSAGE value="Creamos el package y la clase para el juego Online 1vs1" />
@@ -574,6 +572,7 @@
     <MESSAGE value="Top Player Controller creado" />
     <MESSAGE value="Main Controller actualizado para el Top Global" />
     <MESSAGE value="View lista para su funcionamiento" />
-    <option name="LAST_COMMIT_MESSAGE" value="View lista para su funcionamiento" />
+    <MESSAGE value="UsuarioDao implemento el método para los puntos de los jugadores" />
+    <option name="LAST_COMMIT_MESSAGE" value="UsuarioDao implemento el método para los puntos de los jugadores" />
   </component>
 </project>

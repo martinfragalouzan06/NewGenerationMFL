@@ -37,4 +37,9 @@ public class UsuarioService {
 
         usuarioDAO.save(usuario);
     }
+
+    public void sumarVictoria(Usuario usuario) throws SQLException {
+        usuarioDAO.addPoint(usuario.getIdUsuario());
+        usuario.setPuntos(usuario.getPuntos() + 1);
+    }
 }
