@@ -18,7 +18,7 @@
     <Label text="Administración de usuarios"
            style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
 
-    <TableView fx:id="usersTable" prefWidth="1040.0" prefHeight="470.0">
+    <TableView fx:id="usersTable" editable="true" prefWidth="1040.0" prefHeight="470.0">
         <columns>
             <TableColumn fx:id="idColumn" text="ID" prefWidth="60.0"/>
             <TableColumn fx:id="usernameColumn" text="Username" prefWidth="130.0"/>
@@ -31,6 +31,8 @@
     </TableView>
 
     <HBox alignment="CENTER" spacing="10.0">
+        <Button text="Guardar cambios" onAction="#handleSaveChanges"/>
+        <Button text="Eliminar usuario" onAction="#handleDeleteUser"/>
         <Button text="Descargar TXT" onAction="#handleDownloadTxt"/>
         <Button text="Volver al login" onAction="#handleBackToLogin"/>
     </HBox>
