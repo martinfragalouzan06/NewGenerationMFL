@@ -34,14 +34,15 @@ public class AppShell {
     public void init(Stage stage) {
         this.primaryStage = stage;
 
-        Scene scene = new Scene(new javafx.scene.layout.VBox(), 520, 380);
+        Scene scene = new Scene(new javafx.scene.layout.VBox(), 900, 650);
         addStylesheet(scene);
 
         Image icon = new Image(getClass().getResourceAsStream("/imagenes/NewGenerationMFL_Logo.png"));
         primaryStage.getIcons().add(icon);
 
         primaryStage.setScene(scene);
-        primaryStage.setResizable(false);
+        primaryStage.setResizable(true);
+        primaryStage.setMaximized(true);
     }
 
     public Object loadView(View view) {
@@ -53,13 +54,12 @@ public class AppShell {
             primaryStage.getScene().setRoot(root);
             addStylesheet(primaryStage.getScene());
 
+            primaryStage.setResizable(true);
+            primaryStage.setMaximized(true);
+
             if (view == View.ADMIN_USERS) {
-                primaryStage.setResizable(true);
                 primaryStage.setWidth(1120);
                 primaryStage.setHeight(650);
-            } else {
-                primaryStage.setResizable(false);
-                primaryStage.sizeToScene();
             }
 
             primaryStage.centerOnScreen();
