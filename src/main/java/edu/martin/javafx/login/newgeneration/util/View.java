@@ -8,7 +8,8 @@ public enum View {
     LOCAL_GAME("/fxml/local_game_view.fxml", "1 vs 1 - New Generation MFL"),
     ONLINE_LOBBY("/fxml/online_lobby_view.fxml", "Jugar online - New Generation MFL"),
     ONLINE_GAME("/fxml/online_game_view.fxml", "Partida online - New Generation MFL"),
-    TOP_PLAYERS("/fxml/top_player_view.fxml", "Top jugadores - New Generation MFL");
+    TOP_PLAYERS("/fxml/top_player_view.fxml", "Top jugadores - New Generation MFL"),
+    ADMIN_USERS("/fxml/admin_users_view.fxml", "Administración - New Generation MFL");
 
     private final String fxmlPath;
     private final String title;
@@ -18,11 +19,6 @@ public enum View {
         this.title = title;
     }
 
-    public String getFxmlPath() {
-        return fxmlPath;
-    }
-
-    public String getTitle() {
-        return title;
-    }
+    public String getFxmlPath() { return fxmlPath; }
+    public String getTitle() { return title; }
 }
