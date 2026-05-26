@@ -12,19 +12,9 @@ public class Usuario {
     private LocalDate fechaNacimiento;
     private LocalDateTime fechaRegistro;
     private int puntos;
+    private Rol rol;
 
     public Usuario() {
-    }
-
-    public Usuario(int idUsuario, String username, String passwordHash, String email,
-                   LocalDate fechaNacimiento, LocalDateTime fechaRegistro, int puntos) {
-        this.idUsuario = idUsuario;
-        this.username = username;
-        this.passwordHash = passwordHash;
-        this.email = email;
-        this.fechaNacimiento = fechaNacimiento;
-        this.fechaRegistro = fechaRegistro;
-        this.puntos = puntos;
     }
 
     public int getIdUsuario() {
@@ -81,5 +71,13 @@ public class Usuario {
 
     public void setPuntos(int puntos) {
         this.puntos = puntos;
+    }
+
+    public Rol getRol() {
+        return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
     }
 }
