@@ -24,7 +24,7 @@ public class MainController {
 
     @FXML
     private void handleTopPlayers() {
-        messageLabel.setText("Próximamente: top de jugadores");
+        AppShell.getInstance().loadView(View.TOP_PLAYERS);
     }
 
     @FXML
