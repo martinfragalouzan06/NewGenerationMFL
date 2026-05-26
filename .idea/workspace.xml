@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Top Player Controller creado">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="View lista para su funcionamiento">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/View.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -148,23 +147,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="4092000" />
-    </task>
-    <task id="LOCAL-00010" summary="SQL introducido al proyecto">
-      <option name="closed" value="true" />
-      <created>1779102384065</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1779102384065</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Clase Usuario creada">
-      <option name="closed" value="true" />
-      <created>1779104629326</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1779104629326</updated>
+      <workItem from="1779788257393" duration="4423000" />
     </task>
     <task id="LOCAL-00012" summary="Vista para elegir las opciones de Juego tras el Login">
       <option name="closed" value="true" />
@@ -542,15 +525,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779795081039</updated>
     </task>
-    <option name="localTasksCounter" value="59" />
+    <task id="LOCAL-00059" summary="Main Controller actualizado para el Top Global">
+      <option name="closed" value="true" />
+      <created>1779796002991</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1779796002991</updated>
+    </task>
+    <task id="LOCAL-00060" summary="View lista para su funcionamiento">
+      <option name="closed" value="true" />
+      <created>1779796406823</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1779796406823</updated>
+    </task>
+    <option name="localTasksCounter" value="61" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="MainController del juego 1vs1 realizado" />
-    <MESSAGE value="Online view para el 3 en raya" />
     <MESSAGE value="Controller para el juego Online" />
     <MESSAGE value="Online Lobby Controller listo" />
     <MESSAGE value="MainController actualizado" />
@@ -574,6 +571,8 @@
     <MESSAGE value="View top jugadores" />
     <MESSAGE value="View top jugadores actualizado" />
     <MESSAGE value="Top Player Controller creado" />
-    <option name="LAST_COMMIT_MESSAGE" value="Top Player Controller creado" />
+    <MESSAGE value="Main Controller actualizado para el Top Global" />
+    <MESSAGE value="View lista para su funcionamiento" />
+    <option name="LAST_COMMIT_MESSAGE" value="View lista para su funcionamiento" />
   </component>
 </project>
