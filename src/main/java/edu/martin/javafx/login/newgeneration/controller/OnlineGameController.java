@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 import java.sql.SQLException;
 
 public class OnlineGameController {
+
     @FXML private Label playerLabel;
     @FXML private Label statusLabel;
     @FXML private Button cell00, cell01, cell02, cell10, cell11, cell12, cell20, cell21, cell22;
@@ -25,6 +26,7 @@ public class OnlineGameController {
     private String simboloRival;
     private boolean miTurno;
     private boolean partidaTerminada;
+    private boolean puntoSumado;
     private int movimientos;
 
     private final UsuarioService usuarioService = new UsuarioService();
@@ -42,6 +44,7 @@ public class OnlineGameController {
         miTurno = OnlineGameContext.starts();
         simboloRival = "X".equals(miSimbolo) ? "O" : "X";
         partidaTerminada = false;
+        puntoSumado = false;
         movimientos = 0;
 
         playerLabel.setText("Eres el jugador " + miSimbolo);
@@ -89,6 +92,10 @@ public class OnlineGameController {
     }
 
     private void recibirMensaje(String mensaje) {
+        if (partidaTerminada && ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje))) {
+            return;
+        }
+
         if (mensaje.startsWith("MOVE")) {
             String[] p = mensaje.split("\\|");
             marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
@@ -96,18 +103,21 @@ public class OnlineGameController {
             miTurno = true;
             actualizarTextoTurno();
             actualizarTablero();
+
         } else if (mensaje.startsWith("WIN")) {
             String[] p = mensaje.split("\\|");
             marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Derrota");
             bloquearTablero();
+
         } else if (mensaje.startsWith("DRAW")) {
             String[] p = mensaje.split("\\|");
             marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Empate");
             bloquearTablero();
+
         } else if ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria. El rival abandonó");
@@ -134,12 +144,14 @@ public class OnlineGameController {
     }
 
     private void sumarVictoriaUsuarioActual() {
-        Usuario usuario = AppShell.getInstance().getCurrentUser();
+        if (puntoSumado) return;
 
+        Usuario usuario = AppShell.getInstance().getCurrentUser();
         if (usuario == null) return;
 
         try {
             usuarioService.sumarVictoria(usuario);
+            puntoSumado = true;
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -177,6 +189,7 @@ public class OnlineGameController {
             if (linea(s, tablero[i][0], tablero[i][1], tablero[i][2])) return true;
             if (linea(s, tablero[0][i], tablero[1][i], tablero[2][i])) return true;
         }
+
         return linea(s, tablero[0][0], tablero[1][1], tablero[2][2])
                 || linea(s, tablero[0][2], tablero[1][1], tablero[2][0]);
     }

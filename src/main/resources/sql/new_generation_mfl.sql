@@ -70,3 +70,19 @@ CREATE TABLE IF NOT EXISTS resultados (
     REFERENCES usuarios(id_usuario)
     ON DELETE CASCADE
     );
+
+
+USE new_generation_mfl;
+
+ALTER TABLE usuarios
+    ADD COLUMN rol ENUM('USER', 'ADMIN') NOT NULL DEFAULT 'USER';
+
+INSERT INTO usuarios (username, password_hash, email, fecha_nacimiento, puntos, rol)
+VALUES (
+           'admin',
+           TO_BASE64(UNHEX(SHA2('admin123', 256))),
+           'admin@newgeneration.com',
+           '2000-01-01',
+           0,
+           'ADMIN'
+       );
