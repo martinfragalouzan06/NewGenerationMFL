@@ -18,7 +18,7 @@ public class UsuarioService {
         return usuarioDAO.login(username.trim(), passwordHash);
     }
 
-    public void registrarUsuario(String username, String password, String email, LocalDate fechaNacimiento)
+    public Usuario registrarUsuario(String username, String password, String email, LocalDate fechaNacimiento)
             throws SQLException {
 
         if (usuarioDAO.findByUsername(username.trim()).isPresent()) {
@@ -38,6 +38,7 @@ public class UsuarioService {
         usuario.setRol(Rol.USER);
 
         usuarioDAO.save(usuario);
+        return usuario;
     }
 
     public void sumarVictoria(Usuario usuario) throws SQLException {
