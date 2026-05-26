@@ -47,7 +47,7 @@ public class AdminUsersController {
     private void handleDownloadTxt() {
         List<Usuario> usuarios = usuarioDAO.findAll();
 
-        try (FileWriter writer = new FileWriter("usuarios_admin.txt")) {
+        try (FileWriter writer = new FileWriter("usuarios")) {
             for (Usuario usuario : usuarios) {
                 writer.write("ID: " + usuario.getIdUsuario() + "\n");
                 writer.write("Username: " + usuario.getUsername() + "\n");
@@ -59,7 +59,7 @@ public class AdminUsersController {
                 writer.write("-----------------------------\n");
             }
 
-            showAlert("TXT descargado", "Archivo creado: usuarios_admin.txt");
+            showAlert("TXT descargado", "Archivo creado: usuarios.txt");
 
         } catch (IOException e) {
             showAlert("Error", "No se pudo crear el archivo TXT");

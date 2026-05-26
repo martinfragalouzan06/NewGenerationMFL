@@ -133,4 +133,37 @@ public class UsuarioDAO {
 
         return usuario;
     }
+
+    public void updateAdmin(Usuario usuario) throws SQLException {
+        String sql = """
+            UPDATE usuarios
+            SET username = ?, password_hash = ?, email = ?, fecha_nacimiento = ?, puntos = ?, rol = ?
+            WHERE id_usuario = ?
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, usuario.getUsername());
+            stmt.setString(2, usuario.getPasswordHash());
+            stmt.setString(3, usuario.getEmail());
+            stmt.setDate(4, Date.valueOf(usuario.getFechaNacimiento()));
+            stmt.setInt(5, usuario.getPuntos());
+            stmt.setString(6, usuario.getRol().name());
+            stmt.setInt(7, usuario.getIdUsuario());
+
+            stmt.executeUpdate();
+        }
+    }
+
+    public void delete(int idUsuario) throws SQLException {
+        String sql = "DELETE FROM usuarios WHERE id_usuario = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idUsuario);
+            stmt.executeUpdate();
+        }
+    }
 }

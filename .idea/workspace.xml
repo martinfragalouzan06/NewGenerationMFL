@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="UsuarioDAO y UsuarioService actualizados con el rol Admin">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/PasswordGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/PasswordGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/admin_users_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fxml/admin_users_view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -166,23 +164,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="9694000" />
-    </task>
-    <task id="LOCAL-00022" summary="AppShell estructura realizada">
-      <option name="closed" value="true" />
-      <created>1779189898202</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1779189898202</updated>
-    </task>
-    <task id="LOCAL-00023" summary="Corregido el MainApp">
-      <option name="closed" value="true" />
-      <created>1779196182988</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1779196182988</updated>
+      <workItem from="1779788257393" duration="10426000" />
     </task>
     <task id="LOCAL-00024" summary="Corregido el LoginController">
       <option name="closed" value="true" />
@@ -560,16 +542,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779805969286</updated>
     </task>
-    <option name="localTasksCounter" value="71" />
+    <task id="LOCAL-00071" summary="LoginController y AdminUserController actualizados">
+      <option name="closed" value="true" />
+      <created>1779806955233</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1779806955233</updated>
+    </task>
+    <task id="LOCAL-00072" summary="Password y Appshell actualizados">
+      <option name="closed" value="true" />
+      <created>1779807147398</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1779807147398</updated>
+    </task>
+    <option name="localTasksCounter" value="73" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="View actualizada" />
-    <MESSAGE value="actualizado la view del juego online" />
-    <MESSAGE value="Vista del juego online actualizada" />
     <MESSAGE value="OnlineGame y view en uso para el juego online" />
     <MESSAGE value="Nueva Clase para formar el juego Online" />
     <MESSAGE value="Contexto del juego Online creado y actualizado para su funcionamiento" />
@@ -592,6 +587,9 @@
     <MESSAGE value="Admin view generada" />
     <MESSAGE value="View actualizada con la view" />
     <MESSAGE value="UsuarioDAO y UsuarioService actualizados con el rol Admin" />
-    <option name="LAST_COMMIT_MESSAGE" value="UsuarioDAO y UsuarioService actualizados con el rol Admin" />
+    <MESSAGE value="LoginController y AdminUserController actualizados" />
+    <MESSAGE value="Password y Appshell actualizados" />
+    <MESSAGE value="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)" />
   </component>
 </project>
