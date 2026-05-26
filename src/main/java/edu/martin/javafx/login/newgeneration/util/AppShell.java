@@ -35,6 +35,7 @@ public class AppShell {
 
         Scene scene = new Scene(new javafx.scene.layout.VBox(), 520, 380);
         primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
     }
 
     public Object loadView(View view) {
@@ -44,7 +45,16 @@ public class AppShell {
 
             primaryStage.setTitle(view.getTitle());
             primaryStage.getScene().setRoot(root);
-            primaryStage.sizeToScene();
+
+            if (view == View.ADMIN_USERS) {
+                primaryStage.setResizable(true);
+                primaryStage.setWidth(1120);
+                primaryStage.setHeight(650);
+            } else {
+                primaryStage.setResizable(false);
+                primaryStage.sizeToScene();
+            }
+
             primaryStage.centerOnScreen();
             primaryStage.show();
 

@@ -2,9 +2,12 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox alignment="CENTER" spacing="14.0"
+      prefWidth="1100.0"
+      prefHeight="620.0"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.martin.javafx.login.newgeneration.controller.AdminUsersController">
 
@@ -13,19 +16,22 @@
     </padding>
 
     <Label text="Administración de usuarios"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+           style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
 
-    <TableView fx:id="usersTable" prefWidth="850.0" prefHeight="400.0">
+    <TableView fx:id="usersTable" prefWidth="1040.0" prefHeight="470.0">
         <columns>
-            <TableColumn fx:id="idColumn" text="ID" prefWidth="50.0"/>
-            <TableColumn fx:id="usernameColumn" text="Username" prefWidth="110.0"/>
-            <TableColumn fx:id="emailColumn" text="Email" prefWidth="170.0"/>
-            <TableColumn fx:id="passwordColumn" text="Password" prefWidth="250.0"/>
-            <TableColumn fx:id="birthDateColumn" text="Nacimiento" prefWidth="100.0"/>
-            <TableColumn fx:id="pointsColumn" text="Puntos" prefWidth="70.0"/>
-            <TableColumn fx:id="rolColumn" text="Rol" prefWidth="80.0"/>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60.0"/>
+            <TableColumn fx:id="usernameColumn" text="Username" prefWidth="130.0"/>
+            <TableColumn fx:id="emailColumn" text="Email" prefWidth="210.0"/>
+            <TableColumn fx:id="passwordColumn" text="Password Hash UTF-8" prefWidth="340.0"/>
+            <TableColumn fx:id="birthDateColumn" text="Nacimiento" prefWidth="120.0"/>
+            <TableColumn fx:id="pointsColumn" text="Puntos" prefWidth="80.0"/>
+            <TableColumn fx:id="rolColumn" text="Rol" prefWidth="90.0"/>
         </columns>
     </TableView>
 
-    <Button text="Volver" onAction="#handleBackToMain"/>
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button text="Descargar TXT" onAction="#handleDownloadTxt"/>
+        <Button text="Volver al login" onAction="#handleBackToLogin"/>
+    </HBox>
 </VBox>
