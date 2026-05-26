@@ -1,6 +1,7 @@
 package edu.martin.javafx.login.newgeneration.service;
 
 import edu.martin.javafx.login.newgeneration.dao.UsuarioDAO;
+import edu.martin.javafx.login.newgeneration.model.Rol;
 import edu.martin.javafx.login.newgeneration.model.Usuario;
 import edu.martin.javafx.login.newgeneration.util.PasswordGenerator;
 
@@ -34,6 +35,7 @@ public class UsuarioService {
         usuario.setEmail(email.trim());
         usuario.setFechaNacimiento(fechaNacimiento);
         usuario.setPuntos(0);
+        usuario.setRol(Rol.USER);
 
         usuarioDAO.save(usuario);
     }

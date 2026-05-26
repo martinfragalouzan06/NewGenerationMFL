@@ -1,14 +1,10 @@
 package edu.martin.javafx.login.newgeneration.dao;
 
+import edu.martin.javafx.login.newgeneration.model.Rol;
 import edu.martin.javafx.login.newgeneration.model.Usuario;
 import edu.martin.javafx.login.newgeneration.util.DatabaseConnection;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -22,12 +18,9 @@ public class UsuarioDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, username);
-
             ResultSet rs = stmt.executeQuery();
 
-            if (rs.next()) {
-                return Optional.of(mapResultSetToUsuario(rs));
-            }
+            if (rs.next()) return Optional.of(mapResultSetToUsuario(rs));
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -43,12 +36,9 @@ public class UsuarioDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, email);
-
             ResultSet rs = stmt.executeQuery();
 
-            if (rs.next()) {
-                return Optional.of(mapResultSetToUsuario(rs));
-            }
+            if (rs.next()) return Optional.of(mapResultSetToUsuario(rs));
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -68,9 +58,7 @@ public class UsuarioDAO {
 
             ResultSet rs = stmt.executeQuery();
 
-            if (rs.next()) {
-                return Optional.of(mapResultSetToUsuario(rs));
-            }
+            if (rs.next()) return Optional.of(mapResultSetToUsuario(rs));
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -87,9 +75,7 @@ public class UsuarioDAO {
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
-            while (rs.next()) {
-                usuarios.add(mapResultSetToUsuario(rs));
-            }
+            while (rs.next()) usuarios.add(mapResultSetToUsuario(rs));
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -100,8 +86,8 @@ public class UsuarioDAO {
 
     public void save(Usuario usuario) throws SQLException {
         String sql = """
-                INSERT INTO usuarios (username, password_hash, email, fecha_nacimiento, puntos)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO usuarios (username, password_hash, email, fecha_nacimiento, puntos, rol)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -112,40 +98,18 @@ public class UsuarioDAO {
             stmt.setString(3, usuario.getEmail());
             stmt.setDate(4, Date.valueOf(usuario.getFechaNacimiento()));
             stmt.setInt(5, usuario.getPuntos());
+            stmt.setString(6, usuario.getRol().name());
 
             stmt.executeUpdate();
 
-            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    usuario.setIdUsuario(generatedKeys.getInt(1));
-                }
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (keys.next()) usuario.setIdUsuario(keys.getInt(1));
             }
         }
     }
 
-    public void update(Usuario usuario) throws SQLException {
-        String sql = """
-                UPDATE usuarios
-                SET username = ?, password_hash = ?, email = ?, fecha_nacimiento = ?, puntos = ?
-                WHERE id_usuario = ?
-                """;
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, usuario.getUsername());
-            stmt.setString(2, usuario.getPasswordHash());
-            stmt.setString(3, usuario.getEmail());
-            stmt.setDate(4, Date.valueOf(usuario.getFechaNacimiento()));
-            stmt.setInt(5, usuario.getPuntos());
-            stmt.setInt(6, usuario.getIdUsuario());
-
-            stmt.executeUpdate();
-        }
-    }
-
-    public void delete(int idUsuario) throws SQLException {
-        String sql = "DELETE FROM usuarios WHERE id_usuario = ?";
+    public void addPoint(int idUsuario) throws SQLException {
+        String sql = "UPDATE usuarios SET puntos = puntos + 1 WHERE id_usuario = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -165,18 +129,8 @@ public class UsuarioDAO {
         usuario.setFechaNacimiento(rs.getDate("fecha_nacimiento").toLocalDate());
         usuario.setFechaRegistro(rs.getTimestamp("fecha_registro").toLocalDateTime());
         usuario.setPuntos(rs.getInt("puntos"));
+        usuario.setRol(Rol.valueOf(rs.getString("rol")));
 
         return usuario;
-    }
-
-    public void addPoint(int idUsuario) throws SQLException {
-        String sql = "UPDATE usuarios SET puntos = puntos + 1 WHERE id_usuario = ?";
-
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setInt(1, idUsuario);
-            stmt.executeUpdate();
-        }
     }
 }
