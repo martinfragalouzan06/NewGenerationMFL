@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="14.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.martin.javafx.login.newgeneration.controller.AdminUsersController">
+
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Administración de usuarios"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="usersTable" prefWidth="850.0" prefHeight="400.0">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50.0"/>
+            <TableColumn fx:id="usernameColumn" text="Username" prefWidth="110.0"/>
+            <TableColumn fx:id="emailColumn" text="Email" prefWidth="170.0"/>
+            <TableColumn fx:id="passwordColumn" text="Password" prefWidth="250.0"/>
+            <TableColumn fx:id="birthDateColumn" text="Nacimiento" prefWidth="100.0"/>
+            <TableColumn fx:id="pointsColumn" text="Puntos" prefWidth="70.0"/>
+            <TableColumn fx:id="rolColumn" text="Rol" prefWidth="80.0"/>
+        </columns>
+    </TableView>
+
+    <Button text="Volver" onAction="#handleBackToMain"/>
+</VBox>
