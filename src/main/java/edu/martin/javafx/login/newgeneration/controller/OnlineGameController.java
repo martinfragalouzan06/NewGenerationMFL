@@ -1,7 +1,9 @@
 package edu.martin.javafx.login.newgeneration.controller;
 
+import edu.martin.javafx.login.newgeneration.model.Usuario;
 import edu.martin.javafx.login.newgeneration.online.OnlineClient;
 import edu.martin.javafx.login.newgeneration.online.OnlineGameContext;
+import edu.martin.javafx.login.newgeneration.service.UsuarioService;
 import edu.martin.javafx.login.newgeneration.util.AppShell;
 import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.application.Platform;
@@ -9,6 +11,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+
+import java.sql.SQLException;
 
 public class OnlineGameController {
     @FXML private Label playerLabel;
@@ -22,6 +26,8 @@ public class OnlineGameController {
     private boolean miTurno;
     private boolean partidaTerminada;
     private int movimientos;
+
+    private final UsuarioService usuarioService = new UsuarioService();
 
     @FXML
     private void initialize() {
@@ -62,6 +68,7 @@ public class OnlineGameController {
         if (hayGanador(miSimbolo)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria");
+            sumarVictoriaUsuarioActual();
             cliente.sendMessage("WIN|" + fila + "|" + col);
             bloquearTablero();
             return;
@@ -104,6 +111,7 @@ public class OnlineGameController {
         } else if ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria. El rival abandonó");
+            sumarVictoriaUsuarioActual();
             bloquearTablero();
         }
     }
@@ -123,6 +131,18 @@ public class OnlineGameController {
         if (cliente != null) cliente.disconnect();
         OnlineGameContext.clear();
         AppShell.getInstance().loadView(View.MAIN);
+    }
+
+    private void sumarVictoriaUsuarioActual() {
+        Usuario usuario = AppShell.getInstance().getCurrentUser();
+
+        if (usuario == null) return;
+
+        try {
+            usuarioService.sumarVictoria(usuario);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     private int[] buscarPosicion(Button boton) {
