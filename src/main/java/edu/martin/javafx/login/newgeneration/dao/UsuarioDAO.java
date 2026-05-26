@@ -168,4 +168,15 @@ public class UsuarioDAO {
 
         return usuario;
     }
+
+    public void addPoint(int idUsuario) throws SQLException {
+        String sql = "UPDATE usuarios SET puntos = puntos + 1 WHERE id_usuario = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idUsuario);
+            stmt.executeUpdate();
+        }
+    }
 }

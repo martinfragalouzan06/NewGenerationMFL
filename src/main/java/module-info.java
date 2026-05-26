@@ -6,6 +6,7 @@ module edu.martin.javafx.login.newgeneration {
 
     opens edu.martin.javafx.login.newgeneration to javafx.fxml;
     opens edu.martin.javafx.login.newgeneration.controller to javafx.fxml;
+    opens edu.martin.javafx.login.newgeneration.model to javafx.base;
 
     exports edu.martin.javafx.login.newgeneration;
 }
