@@ -4,6 +4,7 @@ import edu.martin.javafx.login.newgeneration.model.Usuario;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -34,6 +35,11 @@ public class AppShell {
         this.primaryStage = stage;
 
         Scene scene = new Scene(new javafx.scene.layout.VBox(), 520, 380);
+        addStylesheet(scene);
+
+        Image icon = new Image(getClass().getResourceAsStream("/imagenes/NewGenerationMFL_Logo.png"));
+        primaryStage.getIcons().add(icon);
+
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
     }
@@ -45,6 +51,7 @@ public class AppShell {
 
             primaryStage.setTitle(view.getTitle());
             primaryStage.getScene().setRoot(root);
+            addStylesheet(primaryStage.getScene());
 
             if (view == View.ADMIN_USERS) {
                 primaryStage.setResizable(true);
@@ -66,6 +73,14 @@ public class AppShell {
         } catch (IOException e) {
             e.printStackTrace();
             return null;
+        }
+    }
+
+    private void addStylesheet(Scene scene) {
+        String css = getClass().getResource("/css/estilos.css").toExternalForm();
+
+        if (!scene.getStylesheets().contains(css)) {
+            scene.getStylesheets().add(css);
         }
     }
 

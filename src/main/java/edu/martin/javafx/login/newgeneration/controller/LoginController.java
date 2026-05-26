@@ -22,18 +22,32 @@ public class LoginController {
 
     @FXML
     private void handleLogin() {
-        Optional<Usuario> usuario = usuarioService.login(usernameField.getText(), passwordField.getText());
+        String username = usernameField.getText();
+        String password = passwordField.getText();
 
-        if (usuario.isPresent()) {
-            AppShell.getInstance().setCurrentUser(usuario.get());
+        if (username.isBlank() || password.isBlank()) {
+            messageLabel.setText("Cubre usuario y contraseña");
+            return;
+        }
 
-            if (usuario.get().getRol() == Rol.ADMIN) {
-                AppShell.getInstance().loadView(View.ADMIN_USERS);
+        try {
+            Optional<Usuario> usuario = usuarioService.login(username, password);
+
+            if (usuario.isPresent()) {
+                AppShell.getInstance().setCurrentUser(usuario.get());
+
+                if (usuario.get().getRol() == Rol.ADMIN) {
+                    AppShell.getInstance().loadView(View.ADMIN_USERS);
+                } else {
+                    AppShell.getInstance().loadView(View.MAIN);
+                }
             } else {
-                AppShell.getInstance().loadView(View.MAIN);
+                messageLabel.setText("Usuario o contraseña incorrectos");
             }
-        } else {
-            messageLabel.setText("Usuario o contraseña incorrectos");
+
+        } catch (Exception e) {
+            messageLabel.setText("Error al iniciar sesión");
+            e.printStackTrace();
         }
     }
 

@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="14.0"
+<VBox alignment="CENTER" spacing="12.0"
       prefWidth="1100.0"
       prefHeight="620.0"
       xmlns:fx="http://javafx.com/fxml"
@@ -18,7 +18,11 @@
     <Label text="Administración de usuarios"
            style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
 
-    <TableView fx:id="usersTable" editable="true" prefWidth="1040.0" prefHeight="470.0">
+    <Label fx:id="adminSessionLabel"
+           text="Has iniciado sesión como admin"
+           style="-fx-font-size: 14px;"/>
+
+    <TableView fx:id="usersTable" editable="true" prefWidth="1040.0" prefHeight="450.0">
         <columns>
             <TableColumn fx:id="idColumn" text="ID" prefWidth="60.0"/>
             <TableColumn fx:id="usernameColumn" text="Username" prefWidth="130.0"/>
