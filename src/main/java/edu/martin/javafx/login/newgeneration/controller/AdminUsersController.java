@@ -7,18 +7,23 @@ import edu.martin.javafx.login.newgeneration.util.AppShell;
 import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.TextFieldTableCell;
+import javafx.stage.FileChooser;
+import javafx.util.converter.IntegerStringConverter;
+import javafx.util.converter.LocalDateStringConverter;
 
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
 public class AdminUsersController {
 
+    @FXML private Label adminSessionLabel;
     @FXML private TableView<Usuario> usersTable;
     @FXML private TableColumn<Usuario, Integer> idColumn;
     @FXML private TableColumn<Usuario, String> usernameColumn;
@@ -32,6 +37,14 @@ public class AdminUsersController {
 
     @FXML
     private void initialize() {
+        Usuario admin = AppShell.getInstance().getCurrentUser();
+
+        if (admin != null) {
+            adminSessionLabel.setText("Has iniciado sesión como admin: " + admin.getUsername());
+        }
+
+        usersTable.setEditable(true);
+
         idColumn.setCellValueFactory(new PropertyValueFactory<>("idUsuario"));
         usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -40,14 +53,81 @@ public class AdminUsersController {
         pointsColumn.setCellValueFactory(new PropertyValueFactory<>("puntos"));
         rolColumn.setCellValueFactory(new PropertyValueFactory<>("rol"));
 
-        usersTable.setItems(FXCollections.observableArrayList(usuarioDAO.findAll()));
+        usernameColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+        emailColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+        passwordColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+        birthDateColumn.setCellFactory(TextFieldTableCell.forTableColumn(new LocalDateStringConverter()));
+        pointsColumn.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+
+        usernameColumn.setOnEditCommit(e -> e.getRowValue().setUsername(e.getNewValue()));
+        emailColumn.setOnEditCommit(e -> e.getRowValue().setEmail(e.getNewValue()));
+        passwordColumn.setOnEditCommit(e -> e.getRowValue().setPasswordHash(e.getNewValue()));
+        birthDateColumn.setOnEditCommit(e -> e.getRowValue().setFechaNacimiento(e.getNewValue()));
+        pointsColumn.setOnEditCommit(e -> e.getRowValue().setPuntos(e.getNewValue()));
+
+        cargarUsuarios();
+    }
+
+    private void cargarUsuarios() {
+        usersTable.setItems(FXCollections.observableArrayList(usuarioDAO.findAllAdminView()));
+    }
+
+    @FXML
+    private void handleSaveChanges() {
+        Usuario usuario = usersTable.getSelectionModel().getSelectedItem();
+
+        if (usuario == null) {
+            showAlert("Aviso", "Selecciona un usuario");
+            return;
+        }
+
+        try {
+            usuarioDAO.update(usuario);
+            cargarUsuarios();
+            showAlert("Guardado", "Usuario actualizado correctamente");
+
+        } catch (SQLException e) {
+            showAlert("Error", "No se pudo actualizar el usuario");
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleDeleteUser() {
+        Usuario usuario = usersTable.getSelectionModel().getSelectedItem();
+
+        if (usuario == null) {
+            showAlert("Aviso", "Selecciona un usuario");
+            return;
+        }
+
+        try {
+            usuarioDAO.delete(usuario.getIdUsuario());
+            cargarUsuarios();
+            showAlert("Eliminado", "Usuario eliminado correctamente");
+
+        } catch (SQLException e) {
+            showAlert("Error", "No se pudo eliminar el usuario");
+            e.printStackTrace();
+        }
     }
 
     @FXML
     private void handleDownloadTxt() {
-        List<Usuario> usuarios = usuarioDAO.findAll();
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Guardar usuarios");
+        fileChooser.setInitialFileName("usuarios_admin.txt");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("TXT", "*.txt"));
 
-        try (FileWriter writer = new FileWriter("usuarios")) {
+        File file = fileChooser.showSaveDialog(AppShell.getInstance().getPrimaryStage());
+
+        if (file == null) {
+            return;
+        }
+
+        List<Usuario> usuarios = usuarioDAO.findAllAdminView();
+
+        try (FileWriter writer = new FileWriter(file)) {
             for (Usuario usuario : usuarios) {
                 writer.write("ID: " + usuario.getIdUsuario() + "\n");
                 writer.write("Username: " + usuario.getUsername() + "\n");
@@ -59,10 +139,10 @@ public class AdminUsersController {
                 writer.write("-----------------------------\n");
             }
 
-            showAlert("TXT descargado", "Archivo creado: usuarios.txt");
+            showAlert("TXT descargado", "Archivo creado correctamente");
 
         } catch (IOException e) {
-            showAlert("Error", "No se pudo crear el archivo TXT");
+            showAlert("Error", "No se pudo crear el TXT");
         }
     }
 

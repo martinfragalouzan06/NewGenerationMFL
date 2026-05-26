@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="View actualizada con los botones y métodos añadidos">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/MainController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/dao/UsuarioDAO.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -164,23 +165,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="10426000" />
-    </task>
-    <task id="LOCAL-00024" summary="Corregido el LoginController">
-      <option name="closed" value="true" />
-      <created>1779196848821</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1779196848821</updated>
-    </task>
-    <task id="LOCAL-00025" summary="Corregido el LoginController">
-      <option name="closed" value="true" />
-      <created>1779197615235</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1779197615235</updated>
+      <workItem from="1779788257393" duration="11329000" />
     </task>
     <task id="LOCAL-00026" summary="Inicio del juego 1vs1">
       <option name="closed" value="true" />
@@ -558,14 +543,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779807147398</updated>
     </task>
-    <option name="localTasksCounter" value="73" />
+    <task id="LOCAL-00073" summary="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)">
+      <option name="closed" value="true" />
+      <created>1779809562522</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1779809562522</updated>
+    </task>
+    <task id="LOCAL-00074" summary="View actualizada con los botones y métodos añadidos">
+      <option name="closed" value="true" />
+      <created>1779809907210</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1779809907210</updated>
+    </task>
+    <option name="localTasksCounter" value="75" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="OnlineGame y view en uso para el juego online" />
     <MESSAGE value="Nueva Clase para formar el juego Online" />
     <MESSAGE value="Contexto del juego Online creado y actualizado para su funcionamiento" />
     <MESSAGE value="Game Server actualizado" />
@@ -590,6 +590,7 @@
     <MESSAGE value="LoginController y AdminUserController actualizados" />
     <MESSAGE value="Password y Appshell actualizados" />
     <MESSAGE value="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Admin puede actualizar y elimiar jugadores (implemento métodos en el DAO)" />
+    <MESSAGE value="View actualizada con los botones y métodos añadidos" />
+    <option name="LAST_COMMIT_MESSAGE" value="View actualizada con los botones y métodos añadidos" />
   </component>
 </project>
