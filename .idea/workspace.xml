@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Estilo de css implementas y logo de mi aplicación">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Css actualizado">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/AppShell.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/util/AppShell.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/css/estilos.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/estilos.css" afterDir="false" />
     </list>
@@ -163,15 +164,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="13702000" />
-    </task>
-    <task id="LOCAL-00030" summary="MainController del juego 1vs1 realizado">
-      <option name="closed" value="true" />
-      <created>1779345973169</created>
-      <option name="number" value="00030" />
-      <option name="presentableId" value="LOCAL-00030" />
-      <option name="project" value="LOCAL" />
-      <updated>1779345973169</updated>
+      <workItem from="1779788257393" duration="15537000" />
     </task>
     <task id="LOCAL-00031" summary="Online view para el 3 en raya">
       <option name="closed" value="true" />
@@ -557,14 +550,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779822761292</updated>
     </task>
-    <option name="localTasksCounter" value="79" />
+    <task id="LOCAL-00079" summary="Css actualizado">
+      <option name="closed" value="true" />
+      <created>1779823020482</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1779823020483</updated>
+    </task>
+    <option name="localTasksCounter" value="80" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Online Jugador actualizado" />
     <MESSAGE value="Online Lobby Controller actualizado" />
     <MESSAGE value="Funcionamiento del juego online finalizado" />
     <MESSAGE value="View top jugadores" />
@@ -589,6 +589,7 @@
     <MESSAGE value="UsuarioDAO y UsuarioService actualizados" />
     <MESSAGE value="Controllers actualizados para el funcionamiento del Login y del Admin" />
     <MESSAGE value="Estilo de css implementas y logo de mi aplicación" />
-    <option name="LAST_COMMIT_MESSAGE" value="Estilo de css implementas y logo de mi aplicación" />
+    <MESSAGE value="Css actualizado" />
+    <option name="LAST_COMMIT_MESSAGE" value="Css actualizado" />
   </component>
 </project>
