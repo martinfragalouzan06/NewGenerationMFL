@@ -73,7 +73,6 @@ public class OnlineGameController {
             statusLabel.setText("Victoria");
             sumarVictoriaUsuarioActual();
             cliente.sendMessage("WIN|" + fila + "|" + col);
-            bloquearTablero();
             return;
         }
 
@@ -81,7 +80,6 @@ public class OnlineGameController {
             partidaTerminada = true;
             statusLabel.setText("Empate");
             cliente.sendMessage("DRAW|" + fila + "|" + col);
-            bloquearTablero();
             return;
         }
 
@@ -92,9 +90,7 @@ public class OnlineGameController {
     }
 
     private void recibirMensaje(String mensaje) {
-        if (partidaTerminada && ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje))) {
-            return;
-        }
+        if (partidaTerminada && ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje))) return;
 
         if (mensaje.startsWith("MOVE")) {
             String[] p = mensaje.split("\\|");
@@ -109,20 +105,17 @@ public class OnlineGameController {
             marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Derrota");
-            bloquearTablero();
 
         } else if (mensaje.startsWith("DRAW")) {
             String[] p = mensaje.split("\\|");
             marcarCasilla(Integer.parseInt(p[1]), Integer.parseInt(p[2]), simboloRival);
             partidaTerminada = true;
             statusLabel.setText("Empate");
-            bloquearTablero();
 
         } else if ("LEAVE".equals(mensaje) || "DISCONNECTED".equals(mensaje)) {
             partidaTerminada = true;
             statusLabel.setText("Victoria. El rival abandonó");
             sumarVictoriaUsuarioActual();
-            bloquearTablero();
         }
     }
 
@@ -132,7 +125,6 @@ public class OnlineGameController {
             cliente.sendMessage("LEAVE");
             partidaTerminada = true;
             statusLabel.setText("Has abandonado. Derrota");
-            bloquearTablero();
         }
     }
 
@@ -167,8 +159,16 @@ public class OnlineGameController {
     }
 
     private void marcarCasilla(int fila, int col, String simbolo) {
-        tablero[fila][col].setText(simbolo);
-        tablero[fila][col].setDisable(true);
+        Button boton = tablero[fila][col];
+
+        boton.setText(simbolo);
+        boton.getStyleClass().removeAll("x-cell", "o-cell");
+
+        if ("X".equals(simbolo)) {
+            boton.getStyleClass().add("x-cell");
+        } else {
+            boton.getStyleClass().add("o-cell");
+        }
     }
 
     private void actualizarTextoTurno() {
@@ -179,7 +179,7 @@ public class OnlineGameController {
         for (int f = 0; f < 3; f++) {
             for (int c = 0; c < 3; c++) {
                 Button b = tablero[f][c];
-                b.setDisable(partidaTerminada || !miTurno || !b.getText().isEmpty());
+                b.setDisable(partidaTerminada || !miTurno);
             }
         }
     }
@@ -196,11 +196,5 @@ public class OnlineGameController {
 
     private boolean linea(String s, Button b1, Button b2, Button b3) {
         return s.equals(b1.getText()) && s.equals(b2.getText()) && s.equals(b3.getText());
-    }
-
-    private void bloquearTablero() {
-        for (Button[] fila : tablero) {
-            for (Button b : fila) b.setDisable(true);
-        }
     }
 }

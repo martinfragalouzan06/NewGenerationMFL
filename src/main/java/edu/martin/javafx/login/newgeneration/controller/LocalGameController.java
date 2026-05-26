@@ -9,35 +9,8 @@ import javafx.scene.control.Label;
 
 public class LocalGameController {
 
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private Button cell00;
-
-    @FXML
-    private Button cell01;
-
-    @FXML
-    private Button cell02;
-
-    @FXML
-    private Button cell10;
-
-    @FXML
-    private Button cell11;
-
-    @FXML
-    private Button cell12;
-
-    @FXML
-    private Button cell20;
-
-    @FXML
-    private Button cell21;
-
-    @FXML
-    private Button cell22;
+    @FXML private Label statusLabel;
+    @FXML private Button cell00, cell01, cell02, cell10, cell11, cell12, cell20, cell21, cell22;
 
     private Button[][] board;
     private String currentPlayer;
@@ -57,24 +30,26 @@ public class LocalGameController {
 
     @FXML
     private void handleCellClick(ActionEvent event) {
-        if (gameOver) {
-            return;
-        }
+        if (gameOver) return;
 
         Button selectedCell = (Button) event.getSource();
 
-        if (!selectedCell.getText().isEmpty()) {
-            return;
-        }
+        if (!selectedCell.getText().isEmpty()) return;
 
         selectedCell.setText(currentPlayer);
-        selectedCell.setDisable(true);
+        selectedCell.getStyleClass().removeAll("x-cell", "o-cell");
+
+        if (currentPlayer.equals("X")) {
+            selectedCell.getStyleClass().add("x-cell");
+        } else {
+            selectedCell.getStyleClass().add("o-cell");
+        }
+
         moves++;
 
         if (hasWinner()) {
             statusLabel.setText("Gana el jugador " + currentPlayer);
             gameOver = true;
-            disableBoard();
             return;
         }
 
@@ -107,6 +82,7 @@ public class LocalGameController {
             for (Button cell : row) {
                 cell.setText("");
                 cell.setDisable(false);
+                cell.getStyleClass().removeAll("x-cell", "o-cell");
             }
         }
     }
@@ -118,13 +94,8 @@ public class LocalGameController {
 
     private boolean hasWinner() {
         for (int i = 0; i < 3; i++) {
-            if (sameCells(board[i][0], board[i][1], board[i][2])) {
-                return true;
-            }
-
-            if (sameCells(board[0][i], board[1][i], board[2][i])) {
-                return true;
-            }
+            if (sameCells(board[i][0], board[i][1], board[i][2])) return true;
+            if (sameCells(board[0][i], board[1][i], board[2][i])) return true;
         }
 
         return sameCells(board[0][0], board[1][1], board[2][2])
@@ -135,13 +106,5 @@ public class LocalGameController {
         return !first.getText().isEmpty()
                 && first.getText().equals(second.getText())
                 && first.getText().equals(third.getText());
-    }
-
-    private void disableBoard() {
-        for (Button[] row : board) {
-            for (Button cell : row) {
-                cell.setDisable(true);
-            }
-        }
     }
 }
