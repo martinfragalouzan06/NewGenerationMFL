@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="View top jugadores">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/top_player_view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fxml/top_player_view.fxml" afterDir="false" />
-    </list>
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Top Player Controller creado" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,8 +14,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -147,23 +144,7 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="2613000" />
-    </task>
-    <task id="LOCAL-00007" summary="Register view realizado con Scene Builder">
-      <option name="closed" value="true" />
-      <created>1779098668211</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1779098668211</updated>
-    </task>
-    <task id="LOCAL-00008" summary="Conexión entre el Login y el Register">
-      <option name="closed" value="true" />
-      <created>1779100076391</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1779100076391</updated>
+      <workItem from="1779788257393" duration="3050000" />
     </task>
     <task id="LOCAL-00009" summary="DatabaseConnection creada y module info actualizado">
       <option name="closed" value="true" />
@@ -541,15 +522,29 @@
       <option name="project" value="LOCAL" />
       <updated>1779788876445</updated>
     </task>
-    <option name="localTasksCounter" value="56" />
+    <task id="LOCAL-00056" summary="View top jugadores actualizado">
+      <option name="closed" value="true" />
+      <created>1779791539141</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1779791539141</updated>
+    </task>
+    <task id="LOCAL-00057" summary="Top Player Controller creado">
+      <option name="closed" value="true" />
+      <created>1779792702705</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1779792702705</updated>
+    </task>
+    <option name="localTasksCounter" value="58" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="LocalGameController listo para el juego local" />
-    <MESSAGE value="View actualizado con la nueva view del juego 1vs1" />
     <MESSAGE value="MainController del juego 1vs1 realizado" />
     <MESSAGE value="Online view para el 3 en raya" />
     <MESSAGE value="Controller para el juego Online" />
@@ -573,6 +568,8 @@
     <MESSAGE value="Online Lobby Controller actualizado" />
     <MESSAGE value="Funcionamiento del juego online finalizado" />
     <MESSAGE value="View top jugadores" />
-    <option name="LAST_COMMIT_MESSAGE" value="View top jugadores" />
+    <MESSAGE value="View top jugadores actualizado" />
+    <MESSAGE value="Top Player Controller creado" />
+    <option name="LAST_COMMIT_MESSAGE" value="Top Player Controller creado" />
   </component>
 </project>
