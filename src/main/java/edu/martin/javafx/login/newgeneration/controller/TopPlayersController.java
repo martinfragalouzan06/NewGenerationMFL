@@ -23,7 +23,7 @@ public class TopPlayersController {
         usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         pointsColumn.setCellValueFactory(new PropertyValueFactory<>("puntos"));
 
-        playersTable.setItems(FXCollections.observableArrayList(usuarioDAO.findAll()));
+        playersTable.setItems(FXCollections.observableArrayList(usuarioDAO.findAllRanking()));
     }
 
     @FXML

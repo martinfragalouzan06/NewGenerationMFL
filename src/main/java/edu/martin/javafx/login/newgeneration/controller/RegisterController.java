@@ -13,24 +13,14 @@ import javafx.scene.control.TextField;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.Period;
-import java.util.Optional;
 
 public class RegisterController {
 
-    @FXML
-    private TextField usernameField;
-
-    @FXML
-    private PasswordField passwordField;
-
-    @FXML
-    private TextField emailField;
-
-    @FXML
-    private DatePicker birthDatePicker;
-
-    @FXML
-    private Label messageLabel;
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private TextField emailField;
+    @FXML private DatePicker birthDatePicker;
+    @FXML private Label messageLabel;
 
     private final UsuarioService usuarioService = new UsuarioService();
 
@@ -46,14 +36,9 @@ public class RegisterController {
             return;
         }
 
-        if (birthDate.isAfter(LocalDate.now()) || birthDate.isEqual(LocalDate.now())) {
-            messageLabel.setText("La fecha de nacimiento no puede ser hoy ni una fecha futura");
-            return;
-        }
-
         int edad = Period.between(birthDate, LocalDate.now()).getYears();
 
-        if (edad <= 18 || edad > 90) {
+        if (birthDate.isAfter(LocalDate.now()) || edad <= 18 || edad > 90) {
             messageLabel.setText("La edad debe ser mayor de 18 y menor o igual a 90 años");
             return;
         }
@@ -69,18 +54,12 @@ public class RegisterController {
         }
 
         try {
-            usuarioService.registrarUsuario(username, password, email, birthDate);
-
-            Optional<Usuario> usuario = usuarioService.login(username, password);
-            usuario.ifPresent(value -> AppShell.getInstance().setCurrentUser(value));
-
+            Usuario usuario = usuarioService.registrarUsuario(username, password, email, birthDate);
+            AppShell.getInstance().setCurrentUser(usuario);
             AppShell.getInstance().loadView(View.MAIN);
 
         } catch (SQLException e) {
             messageLabel.setText(e.getMessage());
-            e.printStackTrace();
-        } catch (Exception e) {
-            messageLabel.setText("Error inesperado al registrar");
             e.printStackTrace();
         }
     }

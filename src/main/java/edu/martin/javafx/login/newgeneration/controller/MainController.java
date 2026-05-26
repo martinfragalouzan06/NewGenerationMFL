@@ -5,12 +5,10 @@ import edu.martin.javafx.login.newgeneration.util.View;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
 
 public class MainController {
 
-    @FXML
-    private Label messageLabel;
+    @FXML private Label messageLabel;
 
     @FXML
     private void handlePlayOnline() {
@@ -35,7 +33,7 @@ public class MainController {
         alert.setContentText("Hasta pronto!");
         alert.showAndWait();
 
-        Stage stage = (Stage) messageLabel.getScene().getWindow();
-        stage.close();
+        AppShell.getInstance().setCurrentUser(null);
+        AppShell.getInstance().loadView(View.LOGIN);
     }
 }
