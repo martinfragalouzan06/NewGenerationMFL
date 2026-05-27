@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
     email VARCHAR(100) NOT NULL UNIQUE,
     fecha_nacimiento DATE NOT NULL,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    puntos INT NOT NULL DEFAULT 0
+    puntos INT NOT NULL DEFAULT 0,
+    rol ENUM('USER', 'ADMIN') NOT NULL DEFAULT 'USER'
     );
 
 CREATE TABLE IF NOT EXISTS partidas (
@@ -71,18 +72,22 @@ CREATE TABLE IF NOT EXISTS resultados (
     ON DELETE CASCADE
     );
 
-
-USE new_generation_mfl;
-
 ALTER TABLE usuarios
-    ADD COLUMN rol ENUM('USER', 'ADMIN') NOT NULL DEFAULT 'USER';
+    ADD COLUMN IF NOT EXISTS rol ENUM('USER', 'ADMIN') NOT NULL DEFAULT 'USER';
 
 INSERT INTO usuarios (username, password_hash, email, fecha_nacimiento, puntos, rol)
 VALUES (
            'admin',
-           TO_BASE64(UNHEX(SHA2('admin123', 256))),
+           'JAvlGPq9JyTdtvBO6x2llnRI1+gxWIyPqCKAn3THIKk=',
            'admin@newgeneration.com',
            '2000-01-01',
            0,
            'ADMIN'
-       );
+       )
+    ON DUPLICATE KEY UPDATE
+                         password_hash = 'JAvlGPq9JyTdtvBO6x2llnRI1+gxWIyPqCKAn3THIKk=',
+                         rol = 'ADMIN';
+
+SELECT username, password_hash, rol
+FROM usuarios
+WHERE username = 'admin';
