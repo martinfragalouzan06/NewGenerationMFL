@@ -38,6 +38,7 @@ public class AdminUsersController {
     @FXML
     private void initialize() {
         Usuario admin = AppShell.getInstance().getCurrentUser();
+        usersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         if (admin != null) {
             adminSessionLabel.setText("Has iniciado sesión como admin: " + admin.getUsername());
