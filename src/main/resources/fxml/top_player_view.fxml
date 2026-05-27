@@ -7,24 +7,38 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="14.0"
+<VBox alignment="CENTER"
+      spacing="14.0"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.martin.javafx.login.newgeneration.controller.TopPlayersController">
 
     <padding>
-        <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
+        <Insets top="25.0"
+                right="25.0"
+                bottom="25.0"
+                left="25.0"/>
     </padding>
 
     <Label text="Top jugadores online"
            style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
 
-    <TableView fx:id="playersTable" prefWidth="420.0" prefHeight="300.0">
+    <TableView fx:id="playersTable"
+               prefWidth="520.0"
+               prefHeight="300.0">
+
         <columns>
-            <TableColumn fx:id="usernameColumn" text="Usuario" prefWidth="260.0"/>
-            <TableColumn fx:id="pointsColumn" text="Puntos" prefWidth="150.0"/>
+            <TableColumn fx:id="usernameColumn"
+                         text="Usuario"
+                         prefWidth="330.0"/>
+
+            <TableColumn fx:id="pointsColumn"
+                         text="Puntos"
+                         prefWidth="190.0"/>
         </columns>
+
     </TableView>
 
     <Button text="Volver"
             onAction="#handleBackToMain"/>
+
 </VBox>
