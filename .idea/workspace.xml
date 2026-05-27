@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Seguimos actualizando el css">
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LocalGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/LocalGameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/OnlineGameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/estilos.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/estilos.css" afterDir="false" />
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Admin controller actualizado">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/RegisterController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/TopPlayersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/TopPlayersController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,28 +53,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.GameServer.executor": "Run",
-    "Application.MainApp.executor": "Run",
-    "Application.PasswordGenerator.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "advanced.settings",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.GameServer.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MainApp.executor&quot;: &quot;Run&quot;,
+    &quot;Application.PasswordGenerator.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;advanced.settings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Lenovo\Desktop\TFC\NewGenerationMFL\NewGeneration\src\main\resources" />
@@ -134,8 +134,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Application.MainApp" />
-        <item itemvalue="Application.PasswordGenerator" />
         <item itemvalue="Application.GameServer" />
+        <item itemvalue="Application.PasswordGenerator" />
       </list>
     </recent_temporary>
   </component>
@@ -164,31 +164,8 @@
       <workItem from="1779696136123" duration="6529000" />
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
-      <workItem from="1779788257393" duration="16035000" />
-    </task>
-    <task id="LOCAL-00032" summary="Controller para el juego Online">
-      <option name="closed" value="true" />
-      <created>1779353023478</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1779353023478</updated>
-    </task>
-    <task id="LOCAL-00033" summary="Online Lobby Controller listo">
-      <option name="closed" value="true" />
-      <created>1779433971862</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1779433971862</updated>
-    </task>
-    <task id="LOCAL-00034" summary="View actualizada">
-      <option name="closed" value="true" />
-      <created>1779435700904</created>
-      <option name="number" value="00034" />
-      <option name="presentableId" value="LOCAL-00034" />
-      <option name="project" value="LOCAL" />
-      <updated>1779435700904</updated>
+      <workItem from="1779788257393" duration="17016000" />
+      <workItem from="1779863132705" duration="2084000" />
     </task>
     <task id="LOCAL-00035" summary="MainController actualizado">
       <option name="closed" value="true" />
@@ -558,16 +535,37 @@
       <option name="project" value="LOCAL" />
       <updated>1779825497686</updated>
     </task>
-    <option name="localTasksCounter" value="81" />
+    <task id="LOCAL-00081" summary="Arreglo de las casillas del 3 en raya">
+      <option name="closed" value="true" />
+      <created>1779826939442</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1779826939442</updated>
+    </task>
+    <task id="LOCAL-00082" summary="View de los admin y top Jugadores atualizadas">
+      <option name="closed" value="true" />
+      <created>1779863295330</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1779863295331</updated>
+    </task>
+    <task id="LOCAL-00083" summary="Admin controller actualizado">
+      <option name="closed" value="true" />
+      <created>1779866033087</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1779866033088</updated>
+    </task>
+    <option name="localTasksCounter" value="84" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Funcionamiento del juego online finalizado" />
-    <MESSAGE value="View top jugadores" />
-    <MESSAGE value="View top jugadores actualizado" />
     <MESSAGE value="Top Player Controller creado" />
     <MESSAGE value="Main Controller actualizado para el Top Global" />
     <MESSAGE value="View lista para su funcionamiento" />
@@ -590,6 +588,9 @@
     <MESSAGE value="Estilo de css implementas y logo de mi aplicación" />
     <MESSAGE value="Css actualizado" />
     <MESSAGE value="Seguimos actualizando el css" />
-    <option name="LAST_COMMIT_MESSAGE" value="Seguimos actualizando el css" />
+    <MESSAGE value="Arreglo de las casillas del 3 en raya" />
+    <MESSAGE value="View de los admin y top Jugadores atualizadas" />
+    <MESSAGE value="Admin controller actualizado" />
+    <option name="LAST_COMMIT_MESSAGE" value="Admin controller actualizado" />
   </component>
 </project>

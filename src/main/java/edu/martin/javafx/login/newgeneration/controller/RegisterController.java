@@ -49,7 +49,7 @@ public class RegisterController {
         }
 
         if (password.length() < 4) {
-            messageLabel.setText("La contraseña debe tener al menos 4 caracteres");
+            messageLabel.setText("La contraseña debe tener al menos 4 carácteres");
             return;
         }
 
