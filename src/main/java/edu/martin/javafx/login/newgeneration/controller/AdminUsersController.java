@@ -56,13 +56,15 @@ public class AdminUsersController {
 
         usernameColumn.setCellFactory(TextFieldTableCell.forTableColumn());
         emailColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-        passwordColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+
+        // CONTRASEÑA NO EDITABLE
+        passwordColumn.setEditable(false);
+
         birthDateColumn.setCellFactory(TextFieldTableCell.forTableColumn(new LocalDateStringConverter()));
         pointsColumn.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
 
         usernameColumn.setOnEditCommit(e -> e.getRowValue().setUsername(e.getNewValue()));
         emailColumn.setOnEditCommit(e -> e.getRowValue().setEmail(e.getNewValue()));
-        passwordColumn.setOnEditCommit(e -> e.getRowValue().setPasswordHash(e.getNewValue()));
         birthDateColumn.setOnEditCommit(e -> e.getRowValue().setFechaNacimiento(e.getNewValue()));
         pointsColumn.setOnEditCommit(e -> e.getRowValue().setPuntos(e.getNewValue()));
 

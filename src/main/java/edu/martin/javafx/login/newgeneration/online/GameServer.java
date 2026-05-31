@@ -3,6 +3,7 @@ package edu.martin.javafx.login.newgeneration.online;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Random;
 
 public class GameServer {
 
@@ -30,11 +31,15 @@ public class GameServer {
     }
 
     public static synchronized void addPlayer(OnlinePlayerThread player) {
+
         if (waitingPlayer == null) {
+
             waitingPlayer = player;
             waitingPlayer.send("WAITING");
             System.out.println("Jugador esperando rival");
+
         } else {
+
             OnlinePlayerThread playerOne = waitingPlayer;
             OnlinePlayerThread playerTwo = player;
 
@@ -43,10 +48,19 @@ public class GameServer {
             playerOne.setOpponent(playerTwo);
             playerTwo.setOpponent(playerOne);
 
-            playerOne.send("START|X|true");
-            playerTwo.send("START|O|false");
+            // Decide aleatoriamente quién empieza
+            Random random = new Random();
+            boolean empiezaX = random.nextBoolean();
 
-            System.out.println("Partida creada: jugador X contra jugador O");
+            playerOne.send("START|X|" + empiezaX);
+            playerTwo.send("START|O|" + !empiezaX);
+
+            System.out.println(
+                    "Partida creada: X "
+                            + (empiezaX ? "empieza" : "espera")
+                            + " | O "
+                            + (!empiezaX ? "empieza" : "espera")
+            );
         }
     }
 }

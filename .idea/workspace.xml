@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Register controller y Top jugadores actualizado">
+    <list default="true" id="b8ff38c2-e5d9-44f3-80d0-8fbc648da8a3" name="Changes" comment="Script Final">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/sql/new_generation_mfl.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/sql/new_generation_mfl.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/controller/AdminUsersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/GameServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/martin/javafx/login/newgeneration/online/GameServer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -164,15 +165,9 @@
       <workItem from="1779717612622" duration="531000" />
       <workItem from="1779719854006" duration="673000" />
       <workItem from="1779788257393" duration="17016000" />
-      <workItem from="1779863132705" duration="6453000" />
-    </task>
-    <task id="LOCAL-00036" summary="Creamos el package y la clase para el juego Online 1vs1">
-      <option name="closed" value="true" />
-      <created>1779443383845</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1779443383845</updated>
+      <workItem from="1779863132705" duration="7840000" />
+      <workItem from="1779959351760" duration="330000" />
+      <workItem from="1780164905260" duration="9510000" />
     </task>
     <task id="LOCAL-00037" summary="Creamos el package y la clase para el juego Online 1vs1">
       <option name="closed" value="true" />
@@ -558,14 +553,21 @@
       <option name="project" value="LOCAL" />
       <updated>1779867034198</updated>
     </task>
-    <option name="localTasksCounter" value="85" />
+    <task id="LOCAL-00085" summary="Script Final">
+      <option name="closed" value="true" />
+      <created>1779898109402</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1779898109402</updated>
+    </task>
+    <option name="localTasksCounter" value="86" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Main Controller actualizado para el Top Global" />
     <MESSAGE value="View lista para su funcionamiento" />
     <MESSAGE value="UsuarioDao implemento el método para los puntos de los jugadores" />
     <MESSAGE value="UsuarioService actualizado para que sume victorias" />
@@ -590,6 +592,7 @@
     <MESSAGE value="View de los admin y top Jugadores atualizadas" />
     <MESSAGE value="Admin controller actualizado" />
     <MESSAGE value="Register controller y Top jugadores actualizado" />
-    <option name="LAST_COMMIT_MESSAGE" value="Register controller y Top jugadores actualizado" />
+    <MESSAGE value="Script Final" />
+    <option name="LAST_COMMIT_MESSAGE" value="Script Final" />
   </component>
 </project>
